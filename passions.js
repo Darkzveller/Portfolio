@@ -64,49 +64,97 @@
   });
   if (velo) velo.c.addEventListener("click", () => { vitesse = Math.min(11, vitesse + 1.8); velo.relancer(); });
 
-  /* --- bricolage : l'alternateur qui tourne en moteur --- */
-  let marche = false, regime = 0, rotor = 0, t = 0;
+  /* --- bricolage : l'alternateur entraîné en moteur --- */
+  const PHASES = [["U", "#b4481b"], ["V", "#1f4e79"], ["W", "#2e7d52"]];
+  let marche = false, regime = 0, theta = 0;
+
   const alt = scene("atelier", (g, dt) => {
-    regime += ((marche ? 1 : 0) - regime) * dt * 1.5;
-    rotor += regime * dt * 7;
-    t += regime * dt;
-    g.strokeStyle = ENCRE; g.lineWidth = 3;
-    rond(g, 80, 90, 62);
-    for (let i = 0; i < 9; i++) {
-      const a = i * Math.PI * 2 / 9;
-      g.strokeStyle = [CUIVRE, BLEU, ENCRE][i % 3]; g.lineWidth = 9;
-      trait(g, [80 + Math.cos(a) * 42, 90 + Math.sin(a) * 42], [80 + Math.cos(a) * 55, 90 + Math.sin(a) * 55]);
+    regime += ((marche ? 1 : 0) - regime) * Math.min(1, dt * 2);
+    theta += regime * dt * 1.8;
+    const X = 118, Y = 130;
+    const rotor = theta - .45; /* le rotor suit le champ avec un léger retard */
+
+    /* stator */
+    g.strokeStyle = ENCRE; g.lineWidth = 2;
+    rond(g, X, Y, 112); rond(g, X, Y, 70);
+
+    /* deux bobines face à face par phase, plus ou moins allumées selon le courant */
+    PHASES.forEach(([nom, couleur], k) => {
+      const courant = Math.cos(theta - k * Math.PI * 2 / 3) * regime;
+      for (const cote of [0, 1]) {
+        const a = k * Math.PI * 2 / 3 + cote * Math.PI;
+        g.save();
+        g.translate(X, Y);
+        g.rotate(a);
+        g.shadowColor = couleur;
+        g.shadowBlur = Math.abs(courant) * 22;
+        g.fillStyle = couleur;
+        g.globalAlpha = .12 + Math.abs(courant) * .8;
+        g.fillRect(74, -18, 32, 36);
+        g.globalAlpha = 1;
+        g.strokeStyle = couleur; g.lineWidth = 2.5;
+        for (let x = 77; x <= 101; x += 6) trait(g, [x, -18], [x + 3, 18]);
+        g.restore();
+        g.fillStyle = FICHE; g.beginPath(); g.arc(X + Math.cos(a) * 90, Y + Math.sin(a) * 90, 9, 0, 7); g.fill();
+        g.fillStyle = couleur; g.font = "bold 12px 'Plex Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(cote ? nom + "'" : nom, X + Math.cos(a) * 90, Y + Math.sin(a) * 90 + 1);
+      }
+    });
+
+    /* rotor et son champ magnétique, qui tournent ensemble */
+    g.save();
+    g.translate(X, Y);
+    g.rotate(rotor);
+    const alimente = .15 + regime * .85;
+    g.strokeStyle = "#7a3fb0"; g.lineWidth = 1.6;
+    g.globalAlpha = alimente;
+    g.setLineDash([6, 6]);
+    g.lineDashOffset = -theta * 22; /* les tirets avancent du nord vers le sud */
+    for (const s of [-1, 1]) {
+      for (const ampleur of [30, 52, 74]) {
+        g.beginPath();
+        g.moveTo(44, s * 6);
+        g.bezierCurveTo(44 + ampleur * .7, s * ampleur, -44 - ampleur * .7, s * ampleur, -44, s * 6);
+        g.stroke();
+      }
     }
-    g.strokeStyle = ENCRE; g.lineWidth = 3;
-    rond(g, 80, 90, 30);
-    for (let i = 0; i < 6; i++) {
-      const a = rotor + i * Math.PI / 3;
-      trait(g, [80 + Math.cos(a) * 10, 90 + Math.sin(a) * 10], [80 + Math.cos(a) * 30, 90 + Math.sin(a) * 30]);
+    g.setLineDash([]);
+    g.globalAlpha = 1;
+    for (const [x, couleur, pole] of [[18, "#c0392b", "N"], [-46, "#2a5d9f", "S"]]) {
+      g.fillStyle = couleur; g.fillRect(x, -15, 28, 30);
+      g.fillStyle = "#fff"; g.font = "bold 14px 'Plex Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(pole, x + 14, 1);
     }
-    rond(g, 80, 90, 8);
-    /* les trois phases envoyées par le contrôleur */
-    [CUIVRE, BLEU, ENCRE].forEach((couleur, k) => {
+    /* la bobine d'excitation, au centre */
+    g.fillStyle = FICHE; g.fillRect(-18, -20, 36, 40);
+    g.strokeStyle = "#c8881a"; g.lineWidth = 3;
+    g.shadowColor = "#f0b429"; g.shadowBlur = regime * 16;
+    for (let x = -15; x <= 12; x += 6) trait(g, [x, -19], [x + 4, 19]);
+    g.restore();
+
+    /* alimentation 12 V et courants des phases */
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.strokeStyle = ENCRE; g.lineWidth = 2;
+    g.strokeRect(248, 20, 58, 30); g.strokeRect(256, 15, 8, 5); g.strokeRect(290, 15, 8, 5);
+    g.fillStyle = ENCRE; g.font = "bold 13px 'Plex Mono', monospace"; g.fillText("12 V", 261, 40);
+    g.strokeStyle = "#c8881a"; g.setLineDash([5, 5]); g.lineDashOffset = -theta * 30;
+    trait(g, [248, 35], [232, 35], [232, 66], [X, 66], [X, Y - 22]);
+    g.setLineDash([]);
+    PHASES.forEach(([, couleur], k) => {
       g.strokeStyle = couleur; g.lineWidth = 2;
       g.beginPath();
-      for (let x = 165; x <= 308; x += 3) {
-        const y = 90 - Math.sin((x - 165) / 22 - t * 9 - k * Math.PI * 2 / 3) * 34 * regime;
-        x === 165 ? g.moveTo(x, y) : g.lineTo(x, y);
+      for (let x = 0; x <= 68; x += 2) {
+        const y = 140 - Math.cos(theta - k * Math.PI * 2 / 3 + (x - 68) / 16) * 30 * regime;
+        x ? g.lineTo(240 + x, y) : g.moveTo(240 + x, y);
       }
       g.stroke();
     });
-    g.fillStyle = BLEU; g.font = "14px 'Plex Mono', monospace";
-    g.fillText(marche ? "moteur en marche" : "cliquez pour lancer", 165, 165);
+    g.fillStyle = BLEU; g.font = "12px 'Plex Mono', monospace";
+    g.fillText(marche ? "en marche" : "cliquez", 238, 244);
   });
-  if (alt) alt.c.addEventListener("click", () => { marche = !marche; if (calme) regime = marche ? 1 : 0; alt.relancer(); });
-
-  /* --- quiz d'histoire --- */
-  const questions = document.querySelectorAll(".quiz fieldset");
-  let repondu = 0, juste = 0;
-  questions.forEach(q => q.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-    const boutons = q.querySelectorAll("button");
-    boutons.forEach(x => { x.disabled = true; if ("bon" in x.dataset) x.classList.add("bon"); });
-    if ("bon" in b.dataset) juste++; else b.classList.add("faux");
-    q.querySelector("p").hidden = false;
-    if (++repondu === questions.length) document.querySelector(".quiz .score").textContent = juste + " sur " + questions.length;
-  })));
+  if (alt) alt.c.addEventListener("click", () => {
+    marche = !marche;
+    if (calme) { regime = marche ? 1 : 0; theta += .7; } /* sans animation : une image par clic */
+    alt.relancer();
+  });
 })();
