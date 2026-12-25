@@ -233,6 +233,132 @@
     for (let i = 0; i < n; i++) ctx.fillRect(-r * .88 + i * r * .43, -r * .36, r * .34, r * .72);
   }
 
+  /* --- transistors --- */
+
+  function texte(t, x, y) { ctx.font = "13px 'Plex Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(t, x, y); }
+
+  /* MOSFET centré en (x, y) : drain en haut, source en bas, grille à gauche */
+  function mos(x, y, p, passant) {
+    if (p) { trait([x - 34, y], [x - 20, y]); rond(x - 16, y, 4); }
+    else trait([x - 34, y], [x - 12, y]);
+    trait([x - 12, y - 16], [x - 12, y + 16]);
+    for (const d of [-14, 0, 14]) trait([x - 5, y + d - 5], [x - 5, y + d + 5]);
+    const haut = [[x + 14, y - 30], [x + 14, y - 14], [x - 5, y - 14]];
+    const bas = [[x - 5, y + 14], [x + 14, y + 14], [x + 14, y + 30]];
+    trait(...haut); trait(...bas);
+    if (!passant) return;
+    ctx.save();
+    ctx.fillStyle = CUIVRE;
+    impulsion([...haut, ...bas], temps * .8);
+    impulsion([...haut, ...bas], temps * .8 + .5);
+    ctx.restore();
+  }
+
+  function transistor(r, p) {
+    ctx.scale(r / 45, r / 45);
+    const g = Math.floor(temps / 2 + (p ? .5 : 0)) % 2;
+    const passant = p ? !g : !!g;
+    mos(4, 0, p, passant);
+    texte(p ? "PMOS" : "NMOS", 0, -38);
+    texte("G=" + g + (passant ? " passant" : " bloqué"), 0, 46);
+  }
+
+  /* inverseur : un PMOS au-dessus d'un NMOS */
+  function inverseur(r) {
+    ctx.scale(r / 75, r / 75);
+    const e = Math.floor(temps / 2) % 2;
+    mos(0, -30, true, !e);
+    mos(0, 30, false, !!e);
+    trait([-34, -30], [-34, 30]); trait([-58, 0], [-34, 0]); trait([14, 0], [50, 0]);
+    trait([2, -60], [26, -60]);
+    trait([4, 60], [24, 60]); trait([8, 65], [20, 65]); trait([12, 70], [16, 70]);
+    texte("VDD", 14, -66);
+    texte("E=" + e, -62, -8);
+    texte("S=" + (1 - e), 52, -8);
+    texte("inverseur CMOS", 0, 88);
+  }
+
+  /* NAND : deux PMOS en parallèle, deux NMOS en série */
+  function nand(r) {
+    ctx.scale(r / 100, r / 100);
+    ctx.translate(0, -12);
+    const k = Math.floor(temps / 2) % 4, a = k >> 1, b = k & 1;
+    mos(-40, -45, true, !a);
+    mos(40, -45, true, !b);
+    mos(0, 15, false, !!a);
+    mos(0, 75, false, !!b);
+    trait([-26, -75], [54, -75]); trait([-26, -15], [80, -15]);
+    trait([14, 105], [14, 112]); trait([2, 112], [26, 112]); trait([8, 117], [20, 117]);
+    texte("A=" + a, -86, -42); texte("B=" + b, -6, -42);
+    texte("A", -44, 20); texte("B", -44, 80);
+    texte("VDD", 14, -82);
+    texte("S=" + (a && b ? 0 : 1), 88, -22);
+    texte("NAND CMOS", 0, 134);
+  }
+
+  /* --- ESP32 --- */
+  function esp32(r) {
+    ctx.scale(r / 60, r / 60);
+    ctx.strokeRect(-36, -48, 72, 100);
+    trait([-28, -30], [-28, -42], [-18, -42], [-18, -34], [-8, -34], [-8, -42], [2, -42], [2, -34], [12, -34], [12, -42], [28, -42]);
+    ctx.strokeRect(-26, -20, 52, 56);
+    texte("ESP32", 0, 12);
+    for (let y = -16; y <= 40; y += 8) { trait([-44, y], [-36, y]); trait([36, y], [44, y]); }
+    for (let x = -24; x <= 24; x += 8) trait([x, 52], [x, 60]);
+    /* ondes Wi-Fi */
+    ctx.strokeStyle = CUIVRE;
+    const n = Math.floor(temps * 2) % 4;
+    for (let i = 1; i <= n; i++) {
+      ctx.beginPath();
+      ctx.arc(0, -52, i * 10, Math.PI * 1.25, Math.PI * 1.75);
+      ctx.stroke();
+    }
+  }
+
+  /* --- gyropode : un pendule inversé qui se rattrape --- */
+  function gyropode(r, c) {
+    ctx.scale(r / 60, r / 60);
+    c.th = c.th || 0; c.om = c.om || 0;
+    const poussee = (c.vx - c.derive.x) * .09 + Math.sin(temps * 2.3) * .5;
+    c.om += (poussee - 38 * c.th - 3.2 * c.om) * c.dt;
+    c.th = Math.max(-.7, Math.min(.7, c.th + c.om * c.dt));
+    const roue = c.th * 26; /* la roue part sous la chute pour la rattraper */
+    trait([-60, 56], [60, 56]);
+    ctx.save();
+    ctx.translate(roue, 36);
+    rond(0, 0, 20); rond(0, 0, 5);
+    for (let i = 0; i < 4; i++) {
+      const a = roue / 20 + i * Math.PI / 2;
+      trait([Math.cos(a) * 5, Math.sin(a) * 5], [Math.cos(a) * 19, Math.sin(a) * 19]);
+    }
+    ctx.rotate(c.th);
+    trait([-14, 0], [-14, -74]); trait([14, 0], [14, -74]);
+    for (const y of [-26, -50, -74]) ctx.strokeRect(-24, y - 3, 48, 6);
+    ctx.strokeRect(-8, -63, 16, 10);
+    ctx.restore();
+    texte("gyropode", 0, 74);
+  }
+
+  /* --- robot de la Coupe, vu de dessus sur sa table --- */
+  function robot(r) {
+    ctx.scale(r / 100, r / 100);
+    ctx.strokeRect(-100, -66, 200, 132);
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath(); ctx.ellipse(0, 0, 66, 38, 0, 0, 7); ctx.stroke();
+    ctx.setLineDash([]);
+    for (const [x, y] of [[-82, -50], [-70, -50], [82, 50], [70, 50], [0, -6], [0, 6]]) rond(x, y, 5);
+    ctx.strokeRect(-100, 34, 30, 32); ctx.strokeRect(70, -66, 30, 32);
+    const u = temps * .7;
+    ctx.save();
+    ctx.translate(Math.cos(u) * 66, Math.sin(u) * 38);
+    ctx.rotate(Math.atan2(Math.cos(u) * 38, -Math.sin(u) * 66));
+    ctx.strokeRect(-19, -17, 38, 34);
+    ctx.fillRect(-9, -23, 18, 6); ctx.fillRect(-9, 17, 18, 6); /* roues */
+    trait([19, -8], [27, -13]); trait([19, 8], [27, 13]); /* pinces */
+    ctx.fillStyle = "#c0392b"; disque(-4, 0, 6); /* arrêt d'urgence */
+    ctx.restore();
+  }
+
   /* --- création --- */
 
   const images = SYMBOLES.map(nom => {
@@ -259,7 +385,14 @@
     pll: { r: 175, x: .76, y: .39 },
     schema: { r: 185, x: .75, y: .76 },
     eolienne: { r: 90, x: .92, y: .18 },
-    voiture: { r: 95, x: .52, y: .9 }
+    voiture: { r: 95, x: .52, y: .9 },
+    robot: { r: 85, x: .38, y: .16 },
+    nand: { r: 70, x: .3, y: .8 },
+    inverseur: { r: 62, x: .93, y: .54 },
+    esp32: { r: 52, x: .55, y: .55 },
+    gyro: { r: 55, x: .9, y: .86 },
+    nmos: { r: 42, x: .08, y: .24 },
+    pmos: { r: 42, x: .09, y: .68 }
   };
 
   function creer(type, i) {
@@ -280,8 +413,11 @@
   }
 
   function peupler() {
-    const nb = Math.max(14, Math.min(28, Math.round(L * H / 40000)));
-    const speciaux = [...Object.keys(GRANDS), "horloge", "scope", "pile", "sinus"];
+    /* moins de petits symboles, pour laisser la place aux grandes figures */
+    const nb = Math.max(8, Math.min(16, Math.round(L * H / 70000)));
+    /* petit écran : on garde l'essentiel */
+    const absents = L < 760 ? ["nand", "nmos", "pmos", "schema"] : [];
+    const speciaux = [...Object.keys(GRANDS).filter(t => !absents.includes(t)), "horloge", "scope", "pile", "sinus"];
     if (L > 900) speciaux.push("horloge");
     corps = speciaux.map(t => creer(t, 0));
     for (let i = 0; i < nb; i++) corps.push(creer("symbole", i));
@@ -385,6 +521,13 @@
       else if (c.type === "schema" || c.type === "pcb") figure(dessins[c.type], c.r);
       else if (c.type === "eolienne") eolienne(c.r, c);
       else if (c.type === "voiture") voiture(c.r, c);
+      else if (c.type === "robot") robot(c.r);
+      else if (c.type === "nand") nand(c.r);
+      else if (c.type === "inverseur") inverseur(c.r);
+      else if (c.type === "esp32") esp32(c.r);
+      else if (c.type === "gyro") gyropode(c.r, c);
+      else if (c.type === "nmos") transistor(c.r, false);
+      else if (c.type === "pmos") transistor(c.r, true);
       else if (c.type === "scope") scope(c.r, true);
       else if (c.type === "sinus") scope(c.r, false);
       else if (c.type === "pile") pile(c.r);
