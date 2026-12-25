@@ -127,6 +127,3 @@ footer { text-align: center; padding: 20px; font: 12px "Plex Mono", monospace; c
 .video:hover span { background: var(--cuivre); }
 .vues { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
 .vues button { font-size: 12px; padding: 3px 8px; }
-
-/* deux images l'une sous l'autre, chacune à sa hauteur naturelle */
-.grands .double img { height: auto; max-height: 340px; }
