@@ -65,7 +65,7 @@ p { margin: 0 0 12px; }
 .astuce { font: 13px "Plex Mono", monospace; color: var(--gris); margin-top: 32px; max-width: 52ch; }
 
 .fiche, .projet, .chrono li { background: var(--fiche); border: 1.5px solid var(--encre); }
-.ecoles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px; }
+.ecoles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
 .fiche { padding: 24px; margin: 0; }
 .sous { color: var(--gris); font-size: 15px; }
 .intertitre { margin: 48px 0 16px; }
