@@ -119,3 +119,11 @@ footer { text-align: center; padding: 20px; font: 12px "Plex Mono", monospace; c
   .apparait { opacity: 1; transform: none; }
   * { transition: none !important; }
 }
+
+.video { display: block; position: relative; margin: 0 0 14px; border: 1.5px solid var(--encre); aspect-ratio: 16 / 9; background: var(--encre); }
+.video img, .video iframe { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; padding: 0; }
+.grands .video img { height: 100%; padding: 0; }
+.video span { position: absolute; left: 0; bottom: 0; background: var(--encre); color: #fff; font: 12px "Plex Mono", monospace; padding: 4px 10px; }
+.video:hover span { background: var(--cuivre); }
+.vues { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+.vues button { font-size: 12px; padding: 3px 8px; }

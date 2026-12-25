@@ -28,3 +28,31 @@
     guetteur.observe(el);
   });
 })();
+
+/* Galerie : changer de vue. */
+document.querySelectorAll(".galerie").forEach(g => {
+  const image = g.querySelector("img");
+  const boutons = g.querySelectorAll("button");
+  boutons.forEach(b => b.addEventListener("click", () => {
+    image.src = b.dataset.img;
+    boutons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+});
+
+/* Vidéos : le lecteur YouTube n'est chargé qu'au clic. Page ouverte en double-clic
+   (file://), YouTube refuse de s'intégrer : on laisse alors le lien normal. */
+if (location.protocol.startsWith("http")) {
+  document.querySelectorAll(".video").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const cadre = document.createElement("div");
+    cadre.className = "video";
+    const lecteur = document.createElement("iframe");
+    lecteur.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.yt + "?autoplay=1";
+    lecteur.title = a.textContent.trim();
+    lecteur.allow = "autoplay; encrypted-media; picture-in-picture";
+    lecteur.referrerPolicy = "strict-origin-when-cross-origin";
+    lecteur.allowFullscreen = true;
+    cadre.append(lecteur);
+    a.replaceWith(cadre);
+  }));
+}

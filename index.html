@@ -41,8 +41,8 @@
       <div class="ecoles">
         <article class="fiche">
           <p class="ref">2025 – 2028 · Paris</p>
-          <h3>Polytech Sorbonne</h3>
-          <p class="sous">Sorbonne Université — diplôme d'ingénieur Électronique et Informatique</p>
+          <h3>Polytech Sorbonne – Sorbonne Université</h3>
+          <p class="sous">École d'ingénieurs — diplôme Électronique et Informatique</p>
           <p>L'école d'ingénieurs de Sorbonne Université, membre du réseau Polytech. La spécialité mêle électronique analogique et numérique, traitement du signal, architecture des processeurs et logiciel embarqué, avec un parcours « systèmes embarqués » en dernière année.</p>
           <p class="lien"><a href="https://www.polytech.sorbonne-universite.fr/" target="_blank" rel="noopener">Site de l'école</a></p>
         </article>
@@ -55,8 +55,13 @@
         </article>
       </div>
 
-      <h3 class="intertitre">Sur le terrain</h3>
+      <h3 class="intertitre">Année par année</h3>
       <ol class="chrono">
+        <li>
+          <time>2025 – 2028</time>
+          <div><h4>École d'ingénieurs Polytech Sorbonne – Sorbonne Université, Paris</h4>
+          <p>Diplôme d'ingénieur Électronique et Informatique, actuellement en 4e année.</p></div>
+        </li>
         <li>
           <time>Juil. – août 2026</time>
           <div><h4>Surveillant sauveteur aquatique — Grand Paris Sud Est Avenir</h4>
@@ -71,6 +76,11 @@
           <time>Avr. – juin 2024</time>
           <div><h4>Stagiaire technicien électronicien — Thales (ex-Cobham) Aerospace Communications, Rungis</h4>
           <p>Banc de test automatisé pour une carte électronique : séquences de test et interface de commande en C++, diagnostic, simulations LTspice.</p></div>
+        </li>
+        <li>
+          <time>2022 – 2025</time>
+          <div><h4>BUT GEII — IUT de Cachan, Université Paris-Saclay</h4>
+          <p>Électricité et maîtrise de l'énergie, avec la troisième année en apprentissage.</p></div>
         </li>
         <li>
           <time>2021 – 2022</time>
@@ -99,7 +109,9 @@
             <h3>Coupe de France de robotique</h3>
             <p>Deux éditions. En 2024, la base roulante et l'asservissement des PAMI. En 2025, responsable électronique et asservissement : un prototype de base roulante pour valider le code, le socle logiciel des cartes actionneurs avec des machines à états que l'équipe pouvait compléter, puis les PAMI de bout en bout : moteurs, odométrie, PID, actionneurs, carte maître.</p>
             <ul class="tags"><li>C++</li><li>ESP32</li><li>STM32</li><li>CAN</li><li>FreeRTOS</li><li>OTA</li></ul>
-            <p class="lien"><a href="https://github.com/Darkzveller/CRAC_CodeGroupieOTA_ESP32E_2025" target="_blank" rel="noopener">Code des actionneurs</a> <a href="https://github.com/Darkzveller/CodeBaseRoulante_ESP32E_CRAC-TEAM-PERSONNAL" target="_blank" rel="noopener">Base roulante</a></p>
+            <a class="video" href="https://youtu.be/wrBA2tX79Zs" data-yt="wrBA2tX79Zs" target="_blank" rel="noopener">
+              <img src="assets/img/video-coupe.webp" alt="" loading="lazy"><span>▶ Finale de la Coupe d'Île-de-France 2024</span></a>
+            <p class="lien"><a href="https://github.com/Darkzveller/CRAC_CodeGroupieOTA_ESP32E_2025" target="_blank" rel="noopener">Code des actionneurs</a> <a href="https://github.com/Darkzveller/CodeBaseRoulante_ESP32E_CRAC-TEAM-PERSONNAL" target="_blank" rel="noopener">Base roulante</a> <a href="https://www.instagram.com/youyouultime/" target="_blank" rel="noopener">Photos et vidéos sur Instagram</a></p>
           </div>
         </article>
 
@@ -136,11 +148,13 @@
         </article>
 
         <article class="projet" data-t="fpga">
-          <figure><img src="assets/img/lidar.webp" alt="Support 3D d'un servomoteur fixé sur une carte FPGA DE10-Lite" loading="lazy"><figcaption>Support de servo dessiné pour la DE10-Lite</figcaption></figure>
+          <figure class="galerie"><img src="assets/img/radar-1.webp" alt="Modèle 3D : capteur à ultrasons sur un servomoteur, monté sur une carte FPGA DE10-Lite" loading="lazy">
+            <div class="vues" role="group" aria-label="Changer de vue"><button type="button" data-img="assets/img/radar-1.webp" aria-pressed="true">Trois quarts avant</button><button type="button" data-img="assets/img/radar-2.webp" aria-pressed="false">Trois quarts arrière</button><button type="button" data-img="assets/img/radar-3.webp" aria-pressed="false">Dessus</button><button type="button" data-img="assets/img/radar-4.webp" aria-pressed="false">Profil</button></div>
+            <figcaption>Le radar monté sur la DE10-Lite, sous SolidWorks</figcaption></figure>
           <div>
             <p class="ref">U5 · 2026 · Architecture des systèmes embarqués</p>
-            <h3>Mini LIDAR 2D sur FPGA</h3>
-            <p>Un capteur qui balaie l'espace, monté sur un servomoteur et piloté par une carte DE10-Lite. Le support est modélisé en 3D, paramétrique, et se visse sur les quatre trous de la carte.</p>
+            <h3>Radar à ultrasons sur FPGA</h3>
+            <p>Un mini « LIDAR » 2D : un capteur à ultrasons HC-SR04 balaie l'espace sur un servomoteur, le tout piloté par une carte DE10-Lite. La platine et le support du capteur sont modélisés en 3D et se vissent sur la carte.</p>
             <ul class="tags"><li>Verilog</li><li>DE10-Lite</li><li>Nios II</li><li>Impression 3D</li></ul>
             <p class="lien"><a href="https://github.com/Darkzveller/Architecture_systeme_embarquees_Mini_projet_LIDAR_2D" target="_blank" rel="noopener">Voir le dépôt</a></p>
           </div>
@@ -201,6 +215,8 @@
         <article class="projet" data-t="robot embarque">
           <p class="ref">U15</p><h3>Gyropode</h3>
           <p>Un petit robot qui tient debout sur deux roues : modélisé sous MATLAB, cartes sous KiCad, châssis sous SolidWorks, puis centrale inertielle MPU6050 et encodeurs sur ESP32.</p>
+          <a class="video" href="https://youtu.be/C7jBi7CTO3I" data-yt="C7jBi7CTO3I" target="_blank" rel="noopener">
+              <img src="assets/img/video-gyropode.webp" alt="" loading="lazy"><span>▶ Le gyropode V1 en test</span></a>
           <p class="lien"><a href="https://github.com/Darkzveller/ProgrammeGyropodeV2" target="_blank" rel="noopener">C++</a></p>
         </article>
         <article class="projet" data-t="logiciel robot">
@@ -250,7 +266,7 @@
         <dt>Analogique &amp; puissance</dt><dd>Amplificateurs opérationnels, filtrage, onduleur triphasé, pilotage et rebobinage de moteurs</dd>
         <dt>Atelier</dt><dd>Oscilloscope, analyseur logique, prototypage, CNC, impression 3D</dd>
         <dt>Langues</dt><dd>Français, anglais B1 (documentation technique)</dd>
-        <dt>À côté</dt><dd>Natation et water-polo (compétition régionale et nationale), vélo, webcomics, jeux vidéo, bricolage et bidouillage</dd>
+        <dt>À côté</dt><dd>Vélo, webcomics, jeux vidéo, bricolage et bidouillage</dd>
       </dl>
     </section>
 
@@ -260,6 +276,8 @@
       <p class="actions">
         <a class="bouton plein" href="https://www.linkedin.com/in/youssef-el-kattoufi-5a04a0282/" target="_blank" rel="noopener">Sur LinkedIn</a>
         <a class="bouton" href="https://github.com/Darkzveller" target="_blank" rel="noopener">Sur GitHub</a>
+        <a class="bouton" href="https://www.instagram.com/youyouultime/" target="_blank" rel="noopener">Sur Instagram</a>
+        <a class="bouton" href="https://www.youtube.com/@YoussefELKATTOUFI" target="_blank" rel="noopener">Sur YouTube</a>
       </p>
     </section>
   </main>
