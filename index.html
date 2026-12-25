@@ -156,88 +156,102 @@
           </div>
         </article>
 
+        <article class="projet" id="alternateur" data-t="analog embarque">
+          <figure class="galerie"><img src="assets/img/alternateur.webp" alt="Alternateur de voiture démonté, fils des bobinages sortis, pont de diodes retiré" loading="lazy">
+            <div class="vues" role="group" aria-label="Changer de vue"><button type="button" data-img="assets/img/alternateur.webp" aria-pressed="true">L'alternateur</button><button type="button" data-img="assets/img/pont-diodes.webp" aria-pressed="false">Le pont de diodes retiré</button></div>
+            <figcaption>Alternateur de Renault Scénic 1.5 dCi</figcaption></figure>
+          <div>
+            <p class="ref">U7 · Perso · Bricolage</p>
+            <h3>Un alternateur de voiture en moteur électrique</h3>
+            <p>Reprendre un alternateur de Scénic et le faire tourner à l'envers de son métier : pont de diodes retiré, bobinages sortis, puis pilotage avec un ESP32 et un contrôleur de moteur de drone. Objectif : une gueuse électrique.</p>
+            <ul class="tags"><li>ESP32</li><li>ESC de drone</li><li>Triphasé</li><li>Récup</li></ul>
+            <div class="deux"><a class="video" href="https://youtu.be/8DokdO0L9JA" data-yt="8DokdO0L9JA" target="_blank" rel="noopener"><img src="assets/img/video-8DokdO0L9JA.webp" alt="" loading="lazy"><span>▶ Essai 1</span></a><a class="video" href="https://youtu.be/P6ADhVU2Zf0" data-yt="P6ADhVU2Zf0" target="_blank" rel="noopener"><img src="assets/img/video-P6ADhVU2Zf0.webp" alt="" loading="lazy"><span>▶ Essai 2</span></a></div>
+            <p class="lien"><a href="https://github.com/Darkzveller/Alternateur_Renault_Scenic_1.5L_dci" target="_blank" rel="noopener">Schéma et photos</a></p>
+          </div>
+        </article>
+
       </div>
 
       <div class="petits">
         <article class="projet" data-t="fpga">
-          <p class="ref">U7 · S6</p><h3>Processeur monocycle 32 bits</h3>
+          <p class="ref">U8 · S6</p><h3>Processeur monocycle 32 bits</h3>
           <p>Inspiré de l'ARM7TDMI, écrit en VHDL : ALU, banc de 16 registres, décodeur, mémoires. Simulé sous ModelSim puis testé sur carte.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Projet_FPGA_S6_polytech_sorbonne_2025_2026" target="_blank" rel="noopener">VHDL</a></p>
         </article>
         <article class="projet" data-t="fpga">
-          <p class="ref">U8 · S5</p><h3>Serrure électronique</h3>
+          <p class="ref">U9 · S5</p><h3>Serrure électronique</h3>
           <p>Un code à quatre chiffres saisi aux interrupteurs, affiché sur les 7 segments et comparé sur 16 bits.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Projet_S5_FPGA_polytech_sorbonne_2025_2026" target="_blank" rel="noopener">VHDL</a></p>
         </article>
         <article class="projet" data-t="robot embarque analog">
-          <p class="ref">U9 · BUT GEII</p><h3>Trottinette à deux moteurs</h3>
+          <p class="ref">U10 · BUT GEII</p><h3>Trottinette à deux moteurs</h3>
           <p>En binôme : un moteur principal sans terres rares, rebobiné, et un moteur DC en renfort. PCB de pilotage, odométrie sur l'arbre, support conçu en CAO, essais sur onduleur triphasé.</p>
           <p class="lien">PCB · STM32 · ESP32 · CAO 3D</p>
         </article>
         <article class="projet" data-t="embarque">
-          <p class="ref">U10</p><h3>Réseau LoRa maillé</h3>
+          <p class="ref">U11</p><h3>Réseau LoRa maillé</h3>
           <p>Des ESP32 qui se relaient les messages de proche en proche, sans serveur ni LoRaWAN : routage, accusés de réception, terminal Web sur chaque nœud.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/LoRa_Mesh_ESP32" target="_blank" rel="noopener">C++</a></p>
         </article>
         <article class="projet" data-t="embarque">
-          <p class="ref">U11 · S7 IoT</p><h3>Du capteur au tableau de bord</h3>
+          <p class="ref">U12 · S7 IoT</p><h3>Du capteur au tableau de bord</h3>
           <p>Trois TP : mesures en HTTP REST et MQTT, puis LoRaWAN via The Things Network jusqu'à Node-RED, enfin première localisation en intérieur avec la puissance des réseaux Wi-Fi.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/TP_1_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">TP1</a> <a href="https://github.com/Darkzveller/TP_2_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">TP2</a> <a href="https://github.com/Darkzveller/TP_3_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">TP3</a></p>
         </article>
         <article class="projet" data-t="embarque logiciel">
-          <p class="ref">U12 · S7 IoT</p><h3>Tracker par écoute Wi-Fi</h3>
+          <p class="ref">U13 · S7 IoT</p><h3>Tracker par écoute Wi-Fi</h3>
           <p>Estimer une position à partir des réseaux visibles : serveur FastAPI, base SQLite, trajets dessinés sur une carte OpenStreetMap.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/TP_4_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">Python</a></p>
         </article>
         <article class="projet" data-t="embarque">
-          <p class="ref">U13</p><h3>Mise à jour sans fil d'ESP32</h3>
+          <p class="ref">U14</p><h3>Mise à jour sans fil d'ESP32</h3>
           <p>Reprogrammer la carte par Wi-Fi et lui parler depuis une console Web, sans brancher de câble USB.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Code_Esp32_OTA_service_web_communication_biderectionnelle" target="_blank" rel="noopener">C++</a></p>
         </article>
         <article class="projet" data-t="embarque">
-          <p class="ref">U14 · S7 MCU</p><h3>STM32 au registre près</h3>
+          <p class="ref">U15 · S7 MCU</p><h3>STM32 au registre près</h3>
           <p>Casiers à LED avec testeur de circuits logiques série 4000, puis acquisition d'un accéléromètre ADXL345 jusqu'au PC.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/TP1_MCU" target="_blank" rel="noopener">TP1</a> <a href="https://github.com/Darkzveller/TP2_MCU" target="_blank" rel="noopener">TP2</a></p>
         </article>
         <article class="projet" data-t="robot embarque">
-          <p class="ref">U15</p><h3>Gyropode</h3>
+          <p class="ref">U16</p><h3>Gyropode</h3>
           <p>Un petit robot qui tient debout sur deux roues : modélisé sous MATLAB, cartes sous KiCad, châssis sous SolidWorks, puis centrale inertielle MPU6050 et encodeurs sur ESP32.</p>
           <a class="video" href="https://youtu.be/C7jBi7CTO3I" data-yt="C7jBi7CTO3I" target="_blank" rel="noopener">
               <img src="assets/img/video-gyropode.webp" alt="" loading="lazy"><span>▶ Le gyropode V1 en test</span></a>
           <p class="lien"><a href="https://github.com/Darkzveller/ProgrammeGyropodeV2" target="_blank" rel="noopener">C++</a></p>
         </article>
         <article class="projet" data-t="logiciel robot">
-          <p class="ref">U16 · En équipe</p><h3>IA de trajectoire avec affichage tête haute</h3>
+          <p class="ref">U17 · En équipe</p><h3>IA de trajectoire avec affichage tête haute</h3>
           <p>À quatre : apprendre à une IA à tenir une trajectoire dans Assetto Corsa (vision puis PPO) et guider le pilote avec un HUD. Elle boucle des tours d'Imola, encore prudemment. Prochaine étape : une voiture RC.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/IA_projet_Ouarti" target="_blank" rel="noopener">Python</a></p>
         </article>
         <article class="projet" data-t="logiciel">
-          <p class="ref">U17 · S6</p><h3>Bot de Labyrinthe en C</h3>
+          <p class="ref">U18 · S6</p><h3>Bot de Labyrinthe en C</h3>
           <p>Un joueur autonome pour le jeu de plateau : il simule les insertions de tuiles, calcule les cases atteignables et choisit son coup face au serveur.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Projet_info_S6_jeu_labyrinthe" target="_blank" rel="noopener">C</a></p>
         </article>
         <article class="projet" data-t="embarque logiciel">
-          <p class="ref">U18</p><h3>Carte BW16 sous PlatformIO</h3>
+          <p class="ref">U19</p><h3>Carte BW16 sous PlatformIO</h3>
           <p>Ajouter le support d'une carte Wi-Fi Realtek à VS Code : compiler, générer l'image et téléverser comme pour n'importe quelle carte.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Support_BW16_pour_PlatformIO_-_VS_Code" target="_blank" rel="noopener">Python</a></p>
         </article>
         <article class="projet" data-t="logiciel">
-          <p class="ref">U19 · Perso</p><h3>Mes Notes</h3>
+          <p class="ref">U20 · Perso</p><h3>Mes Notes</h3>
           <p>Les notes du portail de l'école, en plus lisible, en version site et application Android. Projet personnel, non officiel.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Oasis_by_me" target="_blank" rel="noopener">Voir le dépôt</a></p>
         </article>
         <article class="projet" data-t="logiciel">
-          <p class="ref">U20 · Perso</p><h3>Petits outils du quotidien</h3>
+          <p class="ref">U21 · Perso</p><h3>Petits outils du quotidien</h3>
           <p>Gestion de scans et d'impression, transcription de vidéos avec Whisper en local, mise au format A4 de PDF.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/PrintStudio" target="_blank" rel="noopener">PrintStudio</a> <a href="https://github.com/Darkzveller/Youtube_transcription" target="_blank" rel="noopener">Transcription</a> <a href="https://github.com/Darkzveller/pdf_page_normalizer" target="_blank" rel="noopener">PDF</a></p>
         </article>
         <article class="projet" data-t="logiciel">
-          <p class="ref">U21 · 2026 · en binôme</p><h3>Jeu en réseau pair-à-pair</h3>
+          <p class="ref">U22 · 2026 · en binôme</p><h3>Jeu en réseau pair-à-pair</h3>
           <p>Le jeu des allumettes jusqu'à 8 joueurs, sans serveur central : protocole maison sur TCP et UDP, synchronisation des pairs, pertes et doublons gérés, interface X11.</p>
           <p class="lien"><a href="https://github.com/NotIlian/Jeu_allumettes" target="_blank" rel="noopener">C</a></p>
         </article>
         <article class="projet" data-t="embarque">
-          <p class="ref">U22 · 2023 · IUT, avec le Laos</p><h3>Station météo à distance</h3>
+          <p class="ref">U23 · 2023 · IUT, avec le Laos</p><h3>Station météo à distance</h3>
           <p>Cartes de mesure (température, ensoleillement, vent) et gestion d'alimentation qui dialoguent en bus CAN. Migration de STM32 vers ESP32, pour la faculté d'ingénierie de l'Université nationale du Laos.</p>
           <p class="lien">CAN · C++ · KiCad</p>
         </article>
@@ -253,8 +267,41 @@
         <dt>Analogique &amp; puissance</dt><dd>Amplificateurs opérationnels, filtrage, onduleur triphasé, pilotage et rebobinage de moteurs</dd>
         <dt>Atelier</dt><dd>Oscilloscope, analyseur logique, prototypage, CNC, impression 3D</dd>
         <dt>Langues</dt><dd>Français, anglais B1 (documentation technique)</dd>
-        <dt>À côté</dt><dd>Vélo, webcomics, jeux vidéo, bricolage et bidouillage</dd>
       </dl>
+          <h3 class="intertitre">À côté</h3>
+      <div class="passions">
+        <article class="fiche">
+          <h3>Vélo</h3>
+          <canvas id="velo" width="320" height="180" role="img" aria-label="Un vélo animé : cliquer pour pédaler plus vite"></canvas>
+          <p>Cliquez pour donner un coup de pédale. Au-delà d'une certaine vitesse, la dynamo allume le phare.</p>
+        </article>
+        <article class="fiche">
+          <h3>Webcomics</h3>
+          <ol class="planche">
+              <li><svg viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="#1b242c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="32" y="22" width="36" height="28" rx="6"/><path d="M38 36l4-6 6 12 6-12 6 12 4-6M50 50v34M50 84l-12 26M50 84l12 26M38 62 22 74M62 62 78 74"/><rect x="120" y="70" width="70" height="30" rx="3"/><path d="M135 70V58M155 70V52M175 70V60M126 118h70"/><path d="M148 40q8-10 2-18" stroke="#b4481b"/></g></svg><p>Niveau 1. La carte fume. Encore.</p></li>
+              <li><svg viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="#1b242c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="32" y="22" width="36" height="28" rx="6"/><path d="M38 36l4-6 6 12 6-12 6 12 4-6M50 50v34M50 84l-12 26M50 84l12 26M38 62 24 80M62 62 118 66"/><rect x="122" y="34" width="72" height="52" rx="4"/><path d="M128 60h10l5-18 8 34 7-24 5 8h24" stroke="#1f4e79"/><path d="M136 86v12M180 86v12"/></g></svg><p>Il sort l'oscilloscope. Le bug se cache dans le signal.</p></li>
+              <li><svg viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="#1b242c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="32" y="22" width="36" height="28" rx="6"/><path d="M38 36l4-6 6 12 6-12 6 12 4-6M50 50v34M50 84l-12 26M50 84l12 26M38 62 20 40M62 62 80 40"/><path d="M140 30l-14 30h18l-10 34 36-46h-20l12-18z" stroke="#b4481b"/><path d="M14 112h196"/></g></svg><p>Une soudure sèche ! Trouvée. Niveau supérieur.</p></li>
+          </ol>
+          <button type="button" id="suite">Case suivante</button>
+          <p>J'en lis beaucoup, comme <em>Solo Leveling</em>. La mini-planche ci-dessus est une version de labo.</p>
+        </article>
+        <article class="fiche">
+          <h3>Jeux vidéo</h3>
+          <canvas id="jeu" width="320" height="180" tabindex="0" aria-label="Court-circuit, un petit jeu : flèches du clavier pour diriger la piste"></canvas>
+          <div class="croix">
+            <button type="button" data-d="-1,0" aria-label="Gauche">←</button><button type="button" data-d="0,-1" aria-label="Haut">↑</button><button type="button" data-d="0,1" aria-label="Bas">↓</button><button type="button" data-d="1,0" aria-label="Droite">→</button>
+          </div>
+          <p>« Court-circuit » : ramassez les composants sans que la piste se touche.</p>
+        </article>
+        <article class="fiche">
+          <h3>Bricolage &amp; bidouillage</h3>
+          <canvas id="atelier" width="320" height="180" role="img" aria-label="Un alternateur entraîné en moteur : cliquer pour le lancer"></canvas>
+          <p>Récupérer une pièce et lui trouver un autre métier, comme <a href="#alternateur">cet alternateur de voiture devenu moteur</a>.</p>
+        </article>
+      </div>
     </section>
 
     <section id="contact">
@@ -273,5 +320,6 @@
 
   <script src="fond.js"></script>
   <script src="page.js"></script>
+  <script src="passions.js"></script>
 </body>
 </html>

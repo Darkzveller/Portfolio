@@ -127,3 +127,18 @@ footer { text-align: center; padding: 20px; font: 12px "Plex Mono", monospace; c
 .video:hover span { background: var(--cuivre); }
 .vues { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
 .vues button { font-size: 12px; padding: 3px 8px; }
+
+/* À côté : un bloc par passion */
+.passions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+.passions h3 { margin-top: 0; }
+.passions canvas { display: block; width: 100%; height: auto; border: 1.5px solid var(--encre); margin-bottom: 12px; cursor: pointer; touch-action: manipulation; }
+.passions p { font-size: 15px; margin: 8px 0 0; }
+.croix { display: flex; gap: 6px; justify-content: center; }
+.croix button { min-width: 44px; min-height: 36px; font-size: 16px; }
+.planche { list-style: none; margin: 0 0 8px; padding: 0; }
+.planche li { border: 3px solid var(--encre); background: #fff; }
+.planche li[hidden] { display: none; }
+.planche svg { display: block; width: 100%; height: auto; }
+.planche p { margin: 0; padding: 6px 10px; border-top: 3px solid var(--encre); font-family: "Plex Mono", monospace; font-size: 13px; min-height: 52px; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.deux .video span { font-size: 11px; padding: 2px 6px; }
