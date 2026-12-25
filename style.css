@@ -74,7 +74,6 @@ p { margin: 0 0 12px; }
 .chrono time { font: 13px "Plex Mono", monospace; color: var(--cuivre); padding-top: 4px; }
 .chrono p { margin: 0; font-size: 15px; }
 
-.filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .grands { display: grid; gap: 32px; margin-bottom: 32px; }
 .grands .projet { display: grid; grid-template-columns: 1fr 1fr; box-shadow: 6px 6px 0 rgba(27, 36, 44, .14); }
 .grands .projet:nth-child(even) figure { order: 2; border-right: 0; border-left: 1.5px solid var(--encre); }
@@ -145,3 +144,23 @@ footer { text-align: center; padding: 20px; font: 12px "Plex Mono", monospace; c
 .webtoon img { display: block; margin: 0 auto; max-width: 100%; max-height: 460px; }
 .webtoon figcaption { background: var(--fiche); padding: 6px 10px; }
 .passions .haute { grid-row: span 2; }
+
+/* Rubriques de projets */
+.rubriques { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.rubriques a { font: 13px "Plex Mono", monospace; color: var(--encre); text-decoration: none; border: 1.5px solid var(--encre); background: var(--fiche); padding: 6px 12px; }
+.rubriques a:hover { background: var(--encre); color: #fff; }
+#projets .intertitre { scroll-margin-top: 90px; }
+.grands .projet.seul { grid-template-columns: 1fr; }
+.seul .video { max-width: 460px; }
+.retour { margin: 0 0 14px; font-size: 15px; }
+.retour div { margin-bottom: 8px; }
+.retour dt { font: 12px "Plex Mono", monospace; color: var(--cuivre); }
+.retour dd { margin: 0; }
+.plus { margin-bottom: 32px; }
+.plus summary { cursor: pointer; width: fit-content; font: 14px "Plex Mono", monospace; border: 1.5px solid var(--encre); background: var(--fiche); padding: 8px 14px; margin-bottom: 20px; }
+.plus summary:hover { background: var(--encre); color: #fff; }
+/* les fiches illustrées rangées derrière « Voir plus » */
+.petits figure { margin: -20px -20px 14px; background: #fff; border-bottom: 1.5px solid var(--encre); }
+.petits figure img { display: block; width: 100%; height: 180px; object-fit: contain; padding: 10px; }
+.petits figcaption { padding: 0 12px 8px; }
+.petits .projet > div { display: flex; flex-direction: column; flex: 1; }

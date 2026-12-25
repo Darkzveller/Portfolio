@@ -559,7 +559,7 @@
 
   /* --- interactions --- */
 
-  const surContenu = e => e.target.closest && e.target.closest("a, button, .fiche, .projet, .chrono li, .barre, footer");
+  const surContenu = e => e.target.closest && e.target.closest("a, button, summary, .fiche, .projet, .chrono li, .barre, footer");
 
   addEventListener("pointermove", e => {
     const dt = Math.max((e.timeStamp - souris.t) / 1000, .008);
