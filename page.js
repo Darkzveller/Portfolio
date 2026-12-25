@@ -47,7 +47,7 @@ if (location.protocol.startsWith("http")) {
     const cadre = document.createElement("div");
     cadre.className = "video";
     const lecteur = document.createElement("iframe");
-    lecteur.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.yt + "?autoplay=1";
+    lecteur.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.yt + "?autoplay=1" + (a.dataset.debut ? "&start=" + a.dataset.debut : "");
     lecteur.title = a.textContent.trim();
     lecteur.allow = "autoplay; encrypted-media; picture-in-picture";
     lecteur.referrerPolicy = "strict-origin-when-cross-origin";
