@@ -59,8 +59,8 @@
       <ol class="chrono">
         <li>
           <time>Juil. – août 2026</time>
-          <div><h4>Surveillant sauveteur aquatique — centre aquatique de Villecresnes</h4>
-          <p>Surveillance en équipe d'un établissement pouvant accueillir 1 000 personnes, prévention et premiers secours (BNSSA, PSE2).</p></div>
+          <div><h4>Surveillant sauveteur aquatique — Grand Paris Sud Est Avenir</h4>
+          <p>Saison d'été au centre aquatique de Villecresnes, un établissement pouvant accueillir 1 000 personnes : surveillance en équipe, prévention et premiers secours (BNSSA, PSE2). Aussi saisonnier en août 2024, puis vacataire d'octobre 2024 à juin 2026.</p></div>
         </li>
         <li>
           <time>Oct. 2024 – août 2025</time>
@@ -69,8 +69,13 @@
         </li>
         <li>
           <time>Avr. – juin 2024</time>
-          <div><h4>Stagiaire technicien électronicien — Cobham Aerospace Communications</h4>
+          <div><h4>Stagiaire technicien électronicien — Thales (ex-Cobham) Aerospace Communications, Rungis</h4>
           <p>Banc de test automatisé pour une carte électronique : séquences de test et interface de commande en C++, diagnostic, simulations LTspice.</p></div>
+        </li>
+        <li>
+          <time>2021 – 2022</time>
+          <div><h4>Bac général — lycée Guillaume Apollinaire, Thiais</h4>
+          <p>Sciences de l'ingénieur, mathématiques et physique-chimie. Premier projet : mesurer une trottinette électrique et comparer avec les données du constructeur.</p></div>
         </li>
       </ol>
     </section>
@@ -80,6 +85,7 @@
       <div class="filtres" role="group" aria-label="Filtrer les projets">
         <button type="button" data-f="tout" aria-pressed="true">Tout</button>
         <button type="button" data-f="robot" aria-pressed="false">Robotique</button>
+        <button type="button" data-f="analog" aria-pressed="false">Analogique &amp; puissance</button>
         <button type="button" data-f="fpga" aria-pressed="false">FPGA &amp; signal</button>
         <button type="button" data-f="embarque" aria-pressed="false">Embarqué &amp; IoT</button>
         <button type="button" data-f="logiciel" aria-pressed="false">Logiciel</button>
@@ -87,20 +93,30 @@
 
       <div class="grands">
         <article class="projet" data-t="robot embarque">
-          <figure><img src="assets/img/base.webp" alt="Modèle 3D d'une base roulante à trois étages avec cartes et moteurs" loading="lazy"><figcaption>Base roulante sous SolidWorks</figcaption></figure>
+          <figure><img src="assets/img/base-photo.webp" alt="Base roulante en bois et profilés avec batteries, moteurs et arrêt d'urgence" loading="lazy"><figcaption>La base roulante sur l'établi</figcaption></figure>
           <div>
-            <p class="ref">U1 · 2024 – 2025 · Club CRAC</p>
+            <p class="ref">U1 · 2023 – 2025 · Club de robotique des Amis de la Coupe</p>
             <h3>Coupe de France de robotique</h3>
-            <p>Responsable électronique et asservissement. Un prototype de base roulante pour valider le code, le socle logiciel des cartes actionneurs avec des machines à états que l'équipe pouvait compléter, puis les PAMI de bout en bout : moteurs, odométrie, PID, actionneurs, carte maître.</p>
+            <p>Deux éditions. En 2024, la base roulante et l'asservissement des PAMI. En 2025, responsable électronique et asservissement : un prototype de base roulante pour valider le code, le socle logiciel des cartes actionneurs avec des machines à états que l'équipe pouvait compléter, puis les PAMI de bout en bout : moteurs, odométrie, PID, actionneurs, carte maître.</p>
             <ul class="tags"><li>C++</li><li>ESP32</li><li>STM32</li><li>CAN</li><li>FreeRTOS</li><li>OTA</li></ul>
             <p class="lien"><a href="https://github.com/Darkzveller/CRAC_CodeGroupieOTA_ESP32E_2025" target="_blank" rel="noopener">Code des actionneurs</a> <a href="https://github.com/Darkzveller/CodeBaseRoulante_ESP32E_CRAC-TEAM-PERSONNAL" target="_blank" rel="noopener">Base roulante</a></p>
+          </div>
+        </article>
+
+        <article class="projet" data-t="analog">
+          <figure><img src="assets/img/ampli.webp" alt="Montage sur plaque d'essai avec amplificateur opérationnel et composants" loading="lazy"><figcaption>Le montage sur plaque d'essai</figcaption></figure>
+          <div>
+            <p class="ref">U2 · 2026 · Polytech Sorbonne · à trois</p>
+            <h3>Ampli audio à gain automatique</h3>
+            <p>Un ampli qui monte le son quand on chuchote et le baisse quand on crie. Détection d'enveloppe et boucle de rétroaction avec des TL082 et un JFET monté en résistance variable. Simulé sous LTspice, câblé, mesuré à l'oscilloscope, puis essayé au micro et au haut-parleur.</p>
+            <ul class="tags"><li>TL082</li><li>JFET</li><li>LTspice</li><li>KiCad</li></ul>
           </div>
         </article>
 
         <article class="projet" data-t="embarque">
           <figure><img src="assets/img/pinces.webp" alt="Vue de concept d'une armoire de prêt de 48 pinces avec lecteur RFID" loading="lazy"><figcaption>Vue de concept de la station</figcaption></figure>
           <div>
-            <p class="ref">U2 · En cours · Polytech Sorbonne</p>
+            <p class="ref">U3 · En cours · Polytech Sorbonne</p>
             <h3>Station de prêt à accès contrôlé</h3>
             <p>Prêter 48 pinces d'électronicien sans en perdre : badge RFID, un seul emplacement déverrouillé à la fois, détection du retrait et du retour, historique sur le réseau. Un STM32 gère les entrées/sorties, un ESP32 en Ethernet fait le lien.</p>
             <ul class="tags"><li>STM32F103</li><li>ESP32 WT32-ETH01</li><li>I²C</li><li>RFID</li><li>48 servos</li></ul>
@@ -111,7 +127,7 @@
         <article class="projet" data-t="fpga">
           <figure><img src="assets/img/dcf.webp" alt="Courbes MATLAB : signal bruité, enveloppe filtrée puis signal binaire reconstruit" loading="lazy"><figcaption>Du bruit au bit : les trois étapes sous MATLAB</figcaption></figure>
           <div>
-            <p class="ref">U3 · 2025 – 2026 · Traitement du signal</p>
+            <p class="ref">U4 · 2025 – 2026 · Traitement du signal</p>
             <h3>Décoder l'heure radio DCF77</h3>
             <p>Une horloge radio-pilotée reçoit l'heure depuis l'Allemagne sur 77,5 kHz. Ici, on retrouve les bits dans un signal très bruité : filtre passe-bande RII d'ordre 8, détection d'enveloppe, seuil adaptatif, puis mesure des impulsions de 100 et 200 ms.</p>
             <ul class="tags"><li>MATLAB</li><li>filtfilt</li><li>Butterworth</li><li>WebSDR</li></ul>
@@ -122,85 +138,105 @@
         <article class="projet" data-t="fpga">
           <figure><img src="assets/img/lidar.webp" alt="Support 3D d'un servomoteur fixé sur une carte FPGA DE10-Lite" loading="lazy"><figcaption>Support de servo dessiné pour la DE10-Lite</figcaption></figure>
           <div>
-            <p class="ref">U4 · 2026 · Architecture des systèmes embarqués</p>
+            <p class="ref">U5 · 2026 · Architecture des systèmes embarqués</p>
             <h3>Mini LIDAR 2D sur FPGA</h3>
             <p>Un capteur qui balaie l'espace, monté sur un servomoteur et piloté par une carte DE10-Lite. Le support est modélisé en 3D, paramétrique, et se visse sur les quatre trous de la carte.</p>
             <ul class="tags"><li>Verilog</li><li>DE10-Lite</li><li>Nios II</li><li>Impression 3D</li></ul>
             <p class="lien"><a href="https://github.com/Darkzveller/Architecture_systeme_embarquees_Mini_projet_LIDAR_2D" target="_blank" rel="noopener">Voir le dépôt</a></p>
           </div>
         </article>
+        <article class="projet" data-t="robot embarque">
+          <figure><img src="assets/img/suiveur.webp" alt="Robot vert surmonté d'une carte électronique avec écran LCD et boutons" loading="lazy"><figcaption>Le robot suiveur de ligne</figcaption></figure>
+          <div>
+            <p class="ref">U6 · 2022 – 2023 · IUT de Cachan</p>
+            <h3>Robots suiveurs de ligne</h3>
+            <p>Les premiers robots : le Gamel Trophy puis le Festival de robotique de Cachan 2023. Cartes capteurs, moteurs et microcontrôleur dessinées sous KiCad, châssis sous SolidWorks, asservissement, liaison Bluetooth avec un téléphone, et moins d'une minute trente pour enchaîner les tâches.</p>
+            <ul class="tags"><li>C</li><li>C++</li><li>ESP32</li><li>KiCad</li><li>SolidWorks</li><li>Bluetooth</li></ul>
+          </div>
+        </article>
+
       </div>
 
       <div class="petits">
         <article class="projet" data-t="fpga">
-          <p class="ref">U5 · S6</p><h3>Processeur monocycle 32 bits</h3>
+          <p class="ref">U7 · S6</p><h3>Processeur monocycle 32 bits</h3>
           <p>Inspiré de l'ARM7TDMI, écrit en VHDL : ALU, banc de 16 registres, décodeur, mémoires. Simulé sous ModelSim puis testé sur carte.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Projet_FPGA_S6_polytech_sorbonne_2025_2026" target="_blank" rel="noopener">VHDL</a></p>
         </article>
         <article class="projet" data-t="fpga">
-          <p class="ref">U6 · S5</p><h3>Serrure électronique</h3>
+          <p class="ref">U8 · S5</p><h3>Serrure électronique</h3>
           <p>Un code à quatre chiffres saisi aux interrupteurs, affiché sur les 7 segments et comparé sur 16 bits.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Projet_S5_FPGA_polytech_sorbonne_2025_2026" target="_blank" rel="noopener">VHDL</a></p>
         </article>
-        <article class="projet" data-t="robot embarque">
-          <p class="ref">U7 · BUT GEII</p><h3>Trottinette à deux moteurs</h3>
-          <p>Un moteur AC sans terres rares rebobiné et un moteur DC d'assistance. PCB de pilotage, surveillance température / phases / courant, essais sur onduleur triphasé.</p>
+        <article class="projet" data-t="robot embarque analog">
+          <p class="ref">U9 · BUT GEII</p><h3>Trottinette à deux moteurs</h3>
+          <p>En binôme : un moteur principal sans terres rares, rebobiné, et un moteur DC en renfort. PCB de pilotage, odométrie sur l'arbre, support conçu en CAO, essais sur onduleur triphasé.</p>
           <p class="lien">PCB · STM32 · ESP32 · CAO 3D</p>
         </article>
         <article class="projet" data-t="embarque">
-          <p class="ref">U8</p><h3>Réseau LoRa maillé</h3>
+          <p class="ref">U10</p><h3>Réseau LoRa maillé</h3>
           <p>Des ESP32 qui se relaient les messages de proche en proche, sans serveur ni LoRaWAN : routage, accusés de réception, terminal Web sur chaque nœud.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/LoRa_Mesh_ESP32" target="_blank" rel="noopener">C++</a></p>
         </article>
         <article class="projet" data-t="embarque">
-          <p class="ref">U9 · S7 IoT</p><h3>Du capteur au tableau de bord</h3>
-          <p>Température et humidité remontées en MQTT, HTTP REST puis LoRaWAN via The Things Network jusqu'à Node-RED, avec commande en retour.</p>
-          <p class="lien"><a href="https://github.com/Darkzveller/TP_1_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">TP1</a> <a href="https://github.com/Darkzveller/TP_2_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">TP2</a></p>
+          <p class="ref">U11 · S7 IoT</p><h3>Du capteur au tableau de bord</h3>
+          <p>Trois TP : mesures en HTTP REST et MQTT, puis LoRaWAN via The Things Network jusqu'à Node-RED, enfin première localisation en intérieur avec la puissance des réseaux Wi-Fi.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/TP_1_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">TP1</a> <a href="https://github.com/Darkzveller/TP_2_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">TP2</a> <a href="https://github.com/Darkzveller/TP_3_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">TP3</a></p>
         </article>
         <article class="projet" data-t="embarque logiciel">
-          <p class="ref">U10 · S7 IoT</p><h3>Tracker par écoute Wi-Fi</h3>
+          <p class="ref">U12 · S7 IoT</p><h3>Tracker par écoute Wi-Fi</h3>
           <p>Estimer une position à partir des réseaux visibles : serveur FastAPI, base SQLite, trajets dessinés sur une carte OpenStreetMap.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/TP_4_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">Python</a></p>
         </article>
         <article class="projet" data-t="embarque">
-          <p class="ref">U11</p><h3>Mise à jour sans fil d'ESP32</h3>
+          <p class="ref">U13</p><h3>Mise à jour sans fil d'ESP32</h3>
           <p>Reprogrammer la carte par Wi-Fi et lui parler depuis une console Web, sans brancher de câble USB.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Code_Esp32_OTA_service_web_communication_biderectionnelle" target="_blank" rel="noopener">C++</a></p>
         </article>
         <article class="projet" data-t="embarque">
-          <p class="ref">U12 · S7 MCU</p><h3>STM32 au registre près</h3>
+          <p class="ref">U14 · S7 MCU</p><h3>STM32 au registre près</h3>
           <p>Casiers à LED avec testeur de circuits logiques série 4000, puis acquisition d'un accéléromètre ADXL345 jusqu'au PC.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/TP1_MCU" target="_blank" rel="noopener">TP1</a> <a href="https://github.com/Darkzveller/TP2_MCU" target="_blank" rel="noopener">TP2</a></p>
         </article>
         <article class="projet" data-t="robot embarque">
-          <p class="ref">U13</p><h3>Gyropode</h3>
-          <p>Un petit robot qui tient debout sur deux roues : centrale inertielle MPU6050, encodeurs et boucle d'asservissement sur ESP32.</p>
+          <p class="ref">U15</p><h3>Gyropode</h3>
+          <p>Un petit robot qui tient debout sur deux roues : modélisé sous MATLAB, cartes sous KiCad, châssis sous SolidWorks, puis centrale inertielle MPU6050 et encodeurs sur ESP32.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/ProgrammeGyropodeV2" target="_blank" rel="noopener">C++</a></p>
         </article>
         <article class="projet" data-t="logiciel robot">
-          <p class="ref">U14 · En équipe</p><h3>IA de course sur Assetto Corsa</h3>
-          <p>Apprendre à une IA à trouver la bonne trajectoire : vision de la piste puis apprentissage par renforcement (PPO). Elle boucle des tours d'Imola, encore prudemment.</p>
+          <p class="ref">U16 · En équipe</p><h3>IA de trajectoire avec affichage tête haute</h3>
+          <p>À quatre : apprendre à une IA à tenir une trajectoire dans Assetto Corsa (vision puis PPO) et guider le pilote avec un HUD. Elle boucle des tours d'Imola, encore prudemment. Prochaine étape : une voiture RC.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/IA_projet_Ouarti" target="_blank" rel="noopener">Python</a></p>
         </article>
         <article class="projet" data-t="logiciel">
-          <p class="ref">U15 · S6</p><h3>Bot de Labyrinthe en C</h3>
+          <p class="ref">U17 · S6</p><h3>Bot de Labyrinthe en C</h3>
           <p>Un joueur autonome pour le jeu de plateau : il simule les insertions de tuiles, calcule les cases atteignables et choisit son coup face au serveur.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Projet_info_S6_jeu_labyrinthe" target="_blank" rel="noopener">C</a></p>
         </article>
         <article class="projet" data-t="embarque logiciel">
-          <p class="ref">U16</p><h3>Carte BW16 sous PlatformIO</h3>
+          <p class="ref">U18</p><h3>Carte BW16 sous PlatformIO</h3>
           <p>Ajouter le support d'une carte Wi-Fi Realtek à VS Code : compiler, générer l'image et téléverser comme pour n'importe quelle carte.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Support_BW16_pour_PlatformIO_-_VS_Code" target="_blank" rel="noopener">Python</a></p>
         </article>
         <article class="projet" data-t="logiciel">
-          <p class="ref">U17 · Perso</p><h3>Mes Notes</h3>
+          <p class="ref">U19 · Perso</p><h3>Mes Notes</h3>
           <p>Les notes du portail de l'école, en plus lisible, en version site et application Android. Projet personnel, non officiel.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/Oasis_by_me" target="_blank" rel="noopener">Voir le dépôt</a></p>
         </article>
         <article class="projet" data-t="logiciel">
-          <p class="ref">U18 · Perso</p><h3>Petits outils du quotidien</h3>
+          <p class="ref">U20 · Perso</p><h3>Petits outils du quotidien</h3>
           <p>Gestion de scans et d'impression, transcription de vidéos avec Whisper en local, mise au format A4 de PDF.</p>
           <p class="lien"><a href="https://github.com/Darkzveller/PrintStudio" target="_blank" rel="noopener">PrintStudio</a> <a href="https://github.com/Darkzveller/Youtube_transcription" target="_blank" rel="noopener">Transcription</a> <a href="https://github.com/Darkzveller/pdf_page_normalizer" target="_blank" rel="noopener">PDF</a></p>
+        </article>
+        <article class="projet" data-t="logiciel">
+          <p class="ref">U21 · 2026 · en binôme</p><h3>Jeu en réseau pair-à-pair</h3>
+          <p>Le jeu des allumettes jusqu'à 8 joueurs, sans serveur central : protocole maison sur TCP et UDP, synchronisation des pairs, pertes et doublons gérés, interface X11.</p>
+          <p class="lien"><a href="https://github.com/NotIlian/Jeu_allumettes" target="_blank" rel="noopener">C</a></p>
+        </article>
+        <article class="projet" data-t="embarque">
+          <p class="ref">U22 · 2023 · IUT, avec le Laos</p><h3>Station météo à distance</h3>
+          <p>Cartes de mesure (température, ensoleillement, vent) et gestion d'alimentation qui dialoguent en bus CAN. Migration de STM32 vers ESP32, pour la faculté d'ingénierie de l'Université nationale du Laos.</p>
+          <p class="lien">CAN · C++ · KiCad</p>
         </article>
       </div>
     </section>
@@ -211,9 +247,10 @@
         <dt>Embarqué</dt><dd>C, C++, STM32, ESP32, FreeRTOS, VHDL / FPGA, CAN, UART, SPI, I²C, PID</dd>
         <dt>Logiciel &amp; réseau</dt><dd>Python, MQTT, HTTP REST, Node-RED, PlatformIO, Git, Arduino</dd>
         <dt>Conception</dt><dd>KiCad, LTspice, MATLAB, SolidWorks, AutoCAD Electrical, Keil, STM32CubeIDE</dd>
+        <dt>Analogique &amp; puissance</dt><dd>Amplificateurs opérationnels, filtrage, onduleur triphasé, pilotage et rebobinage de moteurs</dd>
         <dt>Atelier</dt><dd>Oscilloscope, analyseur logique, prototypage, CNC, impression 3D</dd>
         <dt>Langues</dt><dd>Français, anglais B1 (documentation technique)</dd>
-        <dt>À côté</dt><dd>Vélo, webcomics, jeux vidéo, bricolage et bidouillage</dd>
+        <dt>À côté</dt><dd>Natation et water-polo (compétition régionale et nationale), vélo, webcomics, jeux vidéo, bricolage et bidouillage</dd>
       </dl>
     </section>
 
