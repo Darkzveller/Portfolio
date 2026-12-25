@@ -136,14 +136,15 @@
     g.textAlign = "left"; g.textBaseline = "alphabetic";
     g.strokeStyle = ENCRE; g.lineWidth = 2;
     g.strokeRect(248, 20, 58, 30); g.strokeRect(256, 15, 8, 5); g.strokeRect(290, 15, 8, 5);
-    g.fillStyle = ENCRE; g.font = "bold 13px 'Plex Mono', monospace"; g.fillText("12 V", 261, 40);
-    /* le courant part du +, traverse la bobine du rotor et revient au − */
-    g.fillText("+", 238, 24); g.fillText("\u2212", 238, 56);
+    g.fillStyle = ENCRE; g.font = "bold 13px 'Plex Mono', monospace";
+    g.fillText("+", 256, 32); g.fillText("\u2212", 290, 32); g.fillText("12 V", 261, 46);
+    /* les fils partent des bornes et descendent entre les bobines W et V' :
+       du + vers la bobine du rotor, puis retour au \u2212 */
     g.setLineDash([5, 5]); g.lineDashOffset = -theta * 30;
     g.strokeStyle = "#c0392b";
-    trait(g, [248, 28], [222, 28], [222, 60], [X - 7, 60], [X - 7, Y - 21]);
+    trait(g, [260, 15], [260, 12], [X + 7, 12], [X + 7, Y - 21]);
     g.strokeStyle = BLEU;
-    trait(g, [X + 7, Y - 21], [X + 7, 68], [232, 68], [232, 42], [248, 42]);
+    trait(g, [X - 7, Y - 21], [X - 7, 5], [294, 5], [294, 15]);
     g.setLineDash([]);
     PHASES.forEach(([, couleur], k) => {
       g.strokeStyle = couleur; g.lineWidth = 2;
