@@ -60,38 +60,156 @@
     aiguille(d.getSeconds() / 60, .78, CUIVRE);
   }
 
-  function pll(r) {
-    const u = r / 60;
+  /* --- outils pour les grandes figures --- */
+
+  function trait(...p) {
+    ctx.beginPath();
+    p.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]));
+    ctx.stroke();
+  }
+  function rond(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); }
+  function disque(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+
+  /* point qui parcourt un fil, k entre 0 et 1 */
+  function impulsion(points, k) {
+    const long = points.slice(1).map((q, i) => Math.hypot(q[0] - points[i][0], q[1] - points[i][1]));
+    let d = (k % 1) * long.reduce((a, b) => a + b, 0), i = 0;
+    while (d > long[i]) d -= long[i++];
+    const t = d / long[i];
+    disque(points[i][0] + (points[i + 1][0] - points[i][0]) * t, points[i][1] + (points[i + 1][1] - points[i][1]) * t, 3.5);
+  }
+
+  /* bloc arrondi avec un voile de couleur */
+  function bloc(x, y, l, h) {
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(x, y, l, h, 10) : ctx.rect(x, y, l, h);
     ctx.save();
-    ctx.scale(u, u);
+    ctx.globalAlpha *= .2;
+    ctx.fillStyle = CUIVRE;
+    ctx.fill();
+    ctx.restore();
+    ctx.stroke();
+  }
+
+  /* signal carré qui défile dans un cercle */
+  function oscillateur(x, y, f) {
+    bloc(x - 26, y - 26, 52, 52);
+    const p = [];
+    for (let i = -18; i <= 18; i++) p.push([x + i, y - Math.sign(Math.sin((i / 36 * f - temps) * Math.PI * 2) || 1) * 10]);
+    trait(...p);
+  }
+
+  /* schéma bloc d'une PLL qui multiplie la fréquence par N */
+  function pllBlocs(r) {
+    const n = 1 + Math.floor(temps / 2.5) % 9;
+    ctx.scale(r / 200, r / 200);
+    ctx.translate(-200, -122);
     ctx.font = "13px 'Plex Mono', monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    for (const [x, y, t] of [[-60, -30, "PFD"], [-5, -30, "LPF"], [50, -30, "VCO"], [-5, 20, "÷N"]]) {
-      ctx.strokeRect(x - 20, y - 13, 40, 26);
-      ctx.fillText(t, x, y);
-    }
-    const boucle = [[-102, -30], [-80, -30], [-40, -30], [-25, -30], [15, -30], [30, -30], [70, -30], [88, -30], [88, 20], [15, 20], [-25, 20], [-60, 20], [-60, -17]];
+
+    oscillateur(34, 110, 2);
+    bloc(96, 82, 62, 70);
+    /* porte XOR : le comparateur de phase */
     ctx.beginPath();
-    for (let i = 0; i < boucle.length - 1; i += (i < 6 ? 2 : 1)) {
-      ctx.moveTo(...boucle[i]);
-      ctx.lineTo(...boucle[i + 1]);
-    }
-    ctx.moveTo(88, -30);
-    ctx.lineTo(104, -30);
+    ctx.moveTo(114, 99); ctx.quadraticCurveTo(128, 117, 114, 135);
+    ctx.moveTo(120, 99); ctx.quadraticCurveTo(134, 117, 120, 135);
+    ctx.quadraticCurveTo(140, 135, 148, 117); ctx.quadraticCurveTo(140, 99, 120, 99);
     ctx.stroke();
-    /* l'impulsion qui fait le tour de la boucle */
-    const chemin = boucle.slice(6);
-    const longueurs = chemin.slice(1).map((p, i) => Math.hypot(p[0] - chemin[i][0], p[1] - chemin[i][1]));
-    let s = (temps * 90) % longueurs.reduce((a, b) => a + b, 0);
-    let i = 0;
-    while (s > longueurs[i]) s -= longueurs[i++];
-    const k = s / longueurs[i];
+    bloc(180, 24, 70, 56);
+    trait([190, 44], [195, 44], [198, 38], [204, 50], [210, 38], [216, 50], [219, 44], [240, 44]);
+    trait([228, 44], [228, 53]); trait([220, 53], [236, 53]); trait([220, 58], [236, 58]); trait([228, 58], [228, 68]);
+    oscillateur(302, 118, Math.min(1.4 + n * .5, 6));
+    bloc(180, 180, 70, 52);
+    ctx.fillText("÷ " + n, 215, 206);
+
+    const aller = [[60, 110], [96, 110]];
+    const vers = [[158, 117], [170, 117], [170, 52], [180, 52]];
+    const tension = [[250, 52], [266, 52], [266, 118], [276, 118]];
+    const sortie = [[328, 118], [395, 118]];
+    const retour = [[356, 118], [356, 206], [250, 206]];
+    const boucle = [[180, 206], [78, 206], [78, 128], [96, 128]];
+    [aller, vers, tension, sortie, retour, boucle].forEach(f => trait(...f));
+    for (const [x, y] of [[96, 110], [180, 52], [276, 118], [395, 118], [250, 206], [96, 128]]) {
+      const gauche = x === 250;
+      trait([x + (gauche ? 7 : -7), y - 4], [x, y], [x + (gauche ? 7 : -7), y + 4]);
+    }
+
+    ctx.setLineDash([5, 5]);
+    ctx.strokeRect(84, 74, 260, 94);
+    ctx.setLineDash([]);
+
+    ctx.fillText("CD4046", 205, 156);
+    ctx.fillText("CD4017", 215, 244);
+    ctx.fillText("filtre RC", 215, 12);
+    ctx.fillText("100 Hz", 40, 70);
+    ctx.fillText(n * 100 + " Hz", 376, 100);
+
     ctx.fillStyle = CUIVRE;
-    ctx.beginPath();
-    ctx.arc(chemin[i][0] + (chemin[i + 1][0] - chemin[i][0]) * k, chemin[i][1] + (chemin[i + 1][1] - chemin[i][1]) * k, 4, 0, 7);
-    ctx.fill();
+    impulsion(aller, temps * 1.3);
+    impulsion(vers, temps * .9);
+    impulsion(tension, temps * .9 + .5);
+    impulsion(retour, temps * .7);
+    impulsion(boucle, temps * .7 + .5);
+  }
+
+  function eolienne(r, c) {
+    const moyeu = -r * .35;
+    trait([-r * .07, r], [-r * .025, moyeu], [r * .025, moyeu], [r * .07, r]);
+    trait([-r * .35, r], [r * .35, r]);
+    c.angle = (c.angle || 0) + c.dt * (1 + c.chaud * 6);
+    ctx.save();
+    ctx.translate(0, moyeu);
+    ctx.rotate(c.angle);
+    for (let i = 0; i < 3; i++) {
+      ctx.rotate(Math.PI * 2 / 3);
+      ctx.beginPath();
+      ctx.moveTo(0, -r * .06);
+      ctx.quadraticCurveTo(r * .14, -r * .25, r * .012, -r * .66);
+      ctx.quadraticCurveTo(-r * .04, -r * .3, -r * .03, -r * .05);
+      ctx.stroke();
+    }
     ctx.restore();
+    rond(0, moyeu, r * .055);
+  }
+
+  function voiture(r, c) {
+    ctx.scale((c.derive.x < 0 ? -1 : 1) * r / 100, r / 100);
+    /* carrosserie, avant à droite */
+    ctx.beginPath();
+    ctx.moveTo(-78, 22);
+    ctx.lineTo(-96, 20); ctx.quadraticCurveTo(-100, -6, -82, -10);
+    ctx.quadraticCurveTo(-52, -42, -8, -42); ctx.quadraticCurveTo(28, -42, 48, -13);
+    ctx.quadraticCurveTo(94, -8, 98, 6); ctx.quadraticCurveTo(100, 22, 88, 22);
+    ctx.lineTo(80, 22);
+    ctx.moveTo(44, 22); ctx.lineTo(-42, 22);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-68, -12); ctx.quadraticCurveTo(-46, -35, -10, -35);
+    ctx.quadraticCurveTo(20, -35, 38, -13); ctx.closePath();
+    ctx.stroke();
+    trait([-10, -35], [-10, -13]);
+    /* batterie sous le plancher */
+    ctx.strokeRect(-40, 8, 80, 11);
+    const niveau = 1 + Math.floor(temps * 1.5) % 6;
+    for (let i = 0; i < niveau; i++) ctx.fillRect(-37 + i * 12.8, 10.5, 10, 6);
+    /* éclair */
+    trait([-72, -4], [-80, 6], [-73, 6], [-78, 15]);
+    for (const x of [-60, 62]) {
+      rond(x, 22, 17);
+      rond(x, 22, 6);
+      for (let i = 0; i < 5; i++) {
+        const a = temps * 3 + i * Math.PI * .4;
+        trait([x + Math.cos(a) * 6, 22 + Math.sin(a) * 6], [x + Math.cos(a) * 15, 22 + Math.sin(a) * 15]);
+      }
+    }
+  }
+
+  /* image en couleurs (PCB, schéma), r = demi-largeur */
+  function figure(img, r) {
+    if (!img.naturalWidth) return;
+    const h = r * img.naturalHeight / img.naturalWidth;
+    ctx.drawImage(img, -r, -h, r * 2, h * 2);
   }
 
   /* petit écran d'oscilloscope : signal d'horloge ou sinus */
@@ -128,13 +246,33 @@
     return img;
   });
 
+  const dessins = {};
+  for (const [type, fichier] of [["pcb", "pcb"], ["schema", "pll-schema"]]) {
+    dessins[type] = new Image();
+    dessins[type].onload = () => { if (fige) dessiner(); };
+    dessins[type].src = "assets/fond/" + fichier + ".svg";
+  }
+
+  /* grandes figures : demi-largeur et position de départ sur grand écran */
+  const GRANDS = {
+    pcb: { r: 80, x: .6, y: .2 },
+    pll: { r: 175, x: .76, y: .39 },
+    schema: { r: 185, x: .75, y: .76 },
+    eolienne: { r: 90, x: .92, y: .18 },
+    voiture: { r: 95, x: .52, y: .9 }
+  };
+
   function creer(type, i) {
     const special = type !== "symbole";
-    const r = special ? (type === "pll" ? 62 : 36) : hasard(22, 38);
-    const vx = hasard(-16, 16), vy = hasard(-16, 16);
+    const grand = GRANDS[type];
+    const echelle = L < 760 ? .6 : 1;
+    const r = grand ? grand.r * echelle : special ? 36 : hasard(22, 38);
+    const vmax = grand ? 7 : 16;
+    const vx = hasard(-vmax, vmax), vy = hasard(-vmax, vmax);
     return {
+      dt: 0,
       type, img: images[i % images.length], r,
-      x: hasard(r, L - r), y: hasard(r, H - r),
+      x: grand ? grand.x * L : hasard(r, L - r), y: grand ? grand.y * H : hasard(r, H - r),
       vx, vy, derive: { x: vx, y: vy },
       a: special ? 0 : hasard(-.5, .5), va: 0,
       chaud: 0 /* passe au cuivre quand on le bouscule */
@@ -142,9 +280,9 @@
   }
 
   function peupler() {
-    const nb = Math.max(14, Math.min(34, Math.round(L * H / 34000)));
-    const speciaux = ["horloge", "pll", "scope", "pile", "sinus"];
-    if (L > 900) speciaux.push("horloge", "pll");
+    const nb = Math.max(14, Math.min(28, Math.round(L * H / 40000)));
+    const speciaux = [...Object.keys(GRANDS), "horloge", "scope", "pile", "sinus"];
+    if (L > 900) speciaux.push("horloge");
     corps = speciaux.map(t => creer(t, 0));
     for (let i = 0; i < nb; i++) corps.push(creer("symbole", i));
   }
@@ -196,7 +334,7 @@
       for (let j = i + 1; j < corps.length; j++) {
         const a = corps[i], b = corps[j];
         const dx = b.x - a.x, dy = b.y - a.y;
-        const min = a.r + b.r, d2 = dx * dx + dy * dy;
+        const min = (a.r + b.r) * .85, d2 = dx * dx + dy * dy;
         if (d2 >= min * min || d2 === 0) continue;
         const d = Math.sqrt(d2), p = (min - d) / d * dt * 8;
         a.vx -= dx * p; a.vy -= dy * p;
@@ -238,12 +376,15 @@
       ctx.save();
       ctx.translate(c.x, c.y);
       ctx.rotate(c.a);
-      ctx.globalAlpha = .34 + c.chaud * .5;
+      ctx.globalAlpha = (c.type === "schema" ? .6 : GRANDS[c.type] ? .46 : .34) + c.chaud * .45;
       const couleur = c.chaud > .15 ? CUIVRE : ENCRE;
       ctx.strokeStyle = ctx.fillStyle = couleur;
       ctx.lineWidth = 1.8;
       if (c.type === "horloge") horloge(c.r);
-      else if (c.type === "pll") pll(c.r);
+      else if (c.type === "pll") pllBlocs(c.r);
+      else if (c.type === "schema" || c.type === "pcb") figure(dessins[c.type], c.r);
+      else if (c.type === "eolienne") eolienne(c.r, c);
+      else if (c.type === "voiture") voiture(c.r, c);
       else if (c.type === "scope") scope(c.r, true);
       else if (c.type === "sinus") scope(c.r, false);
       else if (c.type === "pile") pile(c.r);
@@ -266,6 +407,7 @@
     dernier = t;
     if (!fige) {
       temps += dt;
+      for (const c of corps) c.dt = dt;
       avancer(dt);
       dessiner();
     }
