@@ -56,8 +56,8 @@ h4 { font-size: 17px; margin: 0 0 4px; }
 p { margin: 0 0 12px; }
 .ref { font: 13px "Plex Mono", monospace; color: var(--cuivre); margin: 0; }
 .chapeau { font-size: clamp(19px, 2.4vw, 23px); max-width: 34ch; }
-.dispo { font-size: 15px; display: flex; align-items: center; gap: 10px; }
-.dispo span { width: 10px; height: 10px; border-radius: 50%; background: #2e8b57; flex: none; }
+.dispo { font-size: 20px; font-weight: 600; margin: 20px 0; display: flex; align-items: center; gap: 10px; }
+.dispo span { width: 13px; height: 13px; border-radius: 50%; background: #2e8b57; flex: none; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; text-shadow: none; }
 .bouton { border: 1.5px solid var(--encre); background: var(--fiche); color: var(--encre); padding: 10px 20px; text-decoration: none; text-shadow: none; box-shadow: 3px 3px 0 var(--encre); transition: transform .12s, box-shadow .12s; }
 .bouton:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--encre); color: var(--encre); }
