@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Youssef El Kattoufi — électronique &amp; informatique</title>
+  <meta name="description" content="Portfolio de Youssef El Kattoufi, élève-ingénieur en électronique et informatique à Polytech Sorbonne : embarqué, FPGA, robotique, IoT.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fond" aria-hidden="true"></canvas>
+
+  <header class="barre">
+    <a class="marque" href="#haut">Y. El Kattoufi</a>
+    <nav>
+      <a href="#parcours">Parcours</a>
+      <a href="#projets">Projets</a>
+      <a href="#boite">Outils</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="figer" type="button" aria-pressed="false">Figer le fond</button>
+  </header>
+
+  <main id="haut">
+    <section class="intro">
+      <p class="ref">Élève-ingénieur · Polytech Sorbonne · 2025 – 2028</p>
+      <h1>Youssef<br>El Kattoufi</h1>
+      <p class="chapeau">Je fais de l'électronique et du code qui tourne dessus : cartes, microcontrôleurs, FPGA, robots. Et quand ça ne marche pas, je sors l'oscilloscope.</p>
+      <p class="dispo"><span></span> Disponible en stage à partir d'avril 2027, pour 4 mois</p>
+      <p class="actions">
+        <a class="bouton plein" href="#projets">Voir les projets</a>
+        <a class="bouton" href="https://github.com/Darkzveller" target="_blank" rel="noopener">GitHub</a>
+        <a class="bouton" href="https://www.linkedin.com/in/youssef-el-kattoufi-5a04a0282/" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+      <p class="astuce">Les composants derrière se poussent : passez la souris dedans, attrapez-en un, ou cliquez dans le vide.</p>
+    </section>
+
+    <section id="parcours">
+      <h2><i>01</i> Parcours</h2>
+
+      <div class="ecoles">
+        <article class="fiche">
+          <p class="ref">2025 – 2028 · Paris</p>
+          <h3>Polytech Sorbonne</h3>
+          <p class="sous">Sorbonne Université — diplôme d'ingénieur Électronique et Informatique</p>
+          <p>L'école d'ingénieurs de Sorbonne Université, membre du réseau Polytech. La spécialité mêle électronique analogique et numérique, traitement du signal, architecture des processeurs et logiciel embarqué, avec un parcours « systèmes embarqués » en dernière année.</p>
+          <p class="lien"><a href="https://www.polytech.sorbonne-universite.fr/" target="_blank" rel="noopener">Site de l'école</a></p>
+        </article>
+        <article class="fiche">
+          <p class="ref">2022 – 2025 · Cachan</p>
+          <h3>IUT de Cachan</h3>
+          <p class="sous">Université Paris-Saclay — BUT Génie électrique et informatique industrielle</p>
+          <p>Parcours Électricité et maîtrise de l'énergie. Trois ans très pratiques : électrotechnique, électronique de puissance, automatisme et programmation, avec beaucoup de projets en atelier. La troisième année s'est faite en apprentissage.</p>
+          <p class="lien"><a href="https://www.iut-cachan.universite-paris-saclay.fr/" target="_blank" rel="noopener">Site de l'IUT</a></p>
+        </article>
+      </div>
+
+      <h3 class="intertitre">Sur le terrain</h3>
+      <ol class="chrono">
+        <li>
+          <time>Juil. – août 2026</time>
+          <div><h4>Surveillant sauveteur aquatique — centre aquatique de Villecresnes</h4>
+          <p>Surveillance en équipe d'un établissement pouvant accueillir 1 000 personnes, prévention et premiers secours (BNSSA, PSE2).</p></div>
+        </li>
+        <li>
+          <time>Oct. 2024 – août 2025</time>
+          <div><h4>Apprenti ingénieur génie électrique — Syctom (Isséane, Saint-Ouen)</h4>
+          <p>Pièces techniques pour le renouvellement d'une supervision de bâtiment (GTB), suivi de liaisons de sûreté en fibre optique, étude technico-économique de 6 bornes de recharge.</p></div>
+        </li>
+        <li>
+          <time>Avr. – juin 2024</time>
+          <div><h4>Stagiaire technicien électronicien — Cobham Aerospace Communications</h4>
+          <p>Banc de test automatisé pour une carte électronique : séquences de test et interface de commande en C++, diagnostic, simulations LTspice.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projets">
+      <h2><i>02</i> Projets</h2>
+      <div class="filtres" role="group" aria-label="Filtrer les projets">
+        <button type="button" data-f="tout" aria-pressed="true">Tout</button>
+        <button type="button" data-f="robot" aria-pressed="false">Robotique</button>
+        <button type="button" data-f="fpga" aria-pressed="false">FPGA &amp; signal</button>
+        <button type="button" data-f="embarque" aria-pressed="false">Embarqué &amp; IoT</button>
+        <button type="button" data-f="logiciel" aria-pressed="false">Logiciel</button>
+      </div>
+
+      <div class="grands">
+        <article class="projet" data-t="robot embarque">
+          <figure><img src="assets/img/base.webp" alt="Modèle 3D d'une base roulante à trois étages avec cartes et moteurs" loading="lazy"><figcaption>Base roulante sous SolidWorks</figcaption></figure>
+          <div>
+            <p class="ref">U1 · 2024 – 2025 · Club CRAC</p>
+            <h3>Coupe de France de robotique</h3>
+            <p>Responsable électronique et asservissement. Un prototype de base roulante pour valider le code, le socle logiciel des cartes actionneurs avec des machines à états que l'équipe pouvait compléter, puis les PAMI de bout en bout : moteurs, odométrie, PID, actionneurs, carte maître.</p>
+            <ul class="tags"><li>C++</li><li>ESP32</li><li>STM32</li><li>CAN</li><li>FreeRTOS</li><li>OTA</li></ul>
+            <p class="lien"><a href="https://github.com/Darkzveller/CRAC_CodeGroupieOTA_ESP32E_2025" target="_blank" rel="noopener">Code des actionneurs</a> <a href="https://github.com/Darkzveller/CodeBaseRoulante_ESP32E_CRAC-TEAM-PERSONNAL" target="_blank" rel="noopener">Base roulante</a></p>
+          </div>
+        </article>
+
+        <article class="projet" data-t="embarque">
+          <figure><img src="assets/img/pinces.webp" alt="Vue de concept d'une armoire de prêt de 48 pinces avec lecteur RFID" loading="lazy"><figcaption>Vue de concept de la station</figcaption></figure>
+          <div>
+            <p class="ref">U2 · En cours · Polytech Sorbonne</p>
+            <h3>Station de prêt à accès contrôlé</h3>
+            <p>Prêter 48 pinces d'électronicien sans en perdre : badge RFID, un seul emplacement déverrouillé à la fois, détection du retrait et du retour, historique sur le réseau. Un STM32 gère les entrées/sorties, un ESP32 en Ethernet fait le lien.</p>
+            <ul class="tags"><li>STM32F103</li><li>ESP32 WT32-ETH01</li><li>I²C</li><li>RFID</li><li>48 servos</li></ul>
+            <p class="lien"><a href="https://github.com/Darkzveller/Doc_Code_conception_et_realisation_d_un_systeme_intelligent_de_pret_de_materiel_a_acces_controle" target="_blank" rel="noopener">Électronique et code</a> <a href="https://github.com/Darkzveller/Soldiworks_Conception_et_realisation_d_un_systeme_intelligent_de_pret_de_materiel_a_acces_controle" target="_blank" rel="noopener">Mécanique</a></p>
+          </div>
+        </article>
+
+        <article class="projet" data-t="fpga">
+          <figure><img src="assets/img/dcf.webp" alt="Courbes MATLAB : signal bruité, enveloppe filtrée puis signal binaire reconstruit" loading="lazy"><figcaption>Du bruit au bit : les trois étapes sous MATLAB</figcaption></figure>
+          <div>
+            <p class="ref">U3 · 2025 – 2026 · Traitement du signal</p>
+            <h3>Décoder l'heure radio DCF77</h3>
+            <p>Une horloge radio-pilotée reçoit l'heure depuis l'Allemagne sur 77,5 kHz. Ici, on retrouve les bits dans un signal très bruité : filtre passe-bande RII d'ordre 8, détection d'enveloppe, seuil adaptatif, puis mesure des impulsions de 100 et 200 ms.</p>
+            <ul class="tags"><li>MATLAB</li><li>filtfilt</li><li>Butterworth</li><li>WebSDR</li></ul>
+            <p class="lien"><a href="https://github.com/Darkzveller/Projet-traitemetn_signal-sauvegarde" target="_blank" rel="noopener">Voir le dépôt</a></p>
+          </div>
+        </article>
+
+        <article class="projet" data-t="fpga">
+          <figure><img src="assets/img/lidar.webp" alt="Support 3D d'un servomoteur fixé sur une carte FPGA DE10-Lite" loading="lazy"><figcaption>Support de servo dessiné pour la DE10-Lite</figcaption></figure>
+          <div>
+            <p class="ref">U4 · 2026 · Architecture des systèmes embarqués</p>
+            <h3>Mini LIDAR 2D sur FPGA</h3>
+            <p>Un capteur qui balaie l'espace, monté sur un servomoteur et piloté par une carte DE10-Lite. Le support est modélisé en 3D, paramétrique, et se visse sur les quatre trous de la carte.</p>
+            <ul class="tags"><li>Verilog</li><li>DE10-Lite</li><li>Nios II</li><li>Impression 3D</li></ul>
+            <p class="lien"><a href="https://github.com/Darkzveller/Architecture_systeme_embarquees_Mini_projet_LIDAR_2D" target="_blank" rel="noopener">Voir le dépôt</a></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="petits">
+        <article class="projet" data-t="fpga">
+          <p class="ref">U5 · S6</p><h3>Processeur monocycle 32 bits</h3>
+          <p>Inspiré de l'ARM7TDMI, écrit en VHDL : ALU, banc de 16 registres, décodeur, mémoires. Simulé sous ModelSim puis testé sur carte.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/Projet_FPGA_S6_polytech_sorbonne_2025_2026" target="_blank" rel="noopener">VHDL</a></p>
+        </article>
+        <article class="projet" data-t="fpga">
+          <p class="ref">U6 · S5</p><h3>Serrure électronique</h3>
+          <p>Un code à quatre chiffres saisi aux interrupteurs, affiché sur les 7 segments et comparé sur 16 bits.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/Projet_S5_FPGA_polytech_sorbonne_2025_2026" target="_blank" rel="noopener">VHDL</a></p>
+        </article>
+        <article class="projet" data-t="robot embarque">
+          <p class="ref">U7 · BUT GEII</p><h3>Trottinette à deux moteurs</h3>
+          <p>Un moteur AC sans terres rares rebobiné et un moteur DC d'assistance. PCB de pilotage, surveillance température / phases / courant, essais sur onduleur triphasé.</p>
+          <p class="lien">PCB · STM32 · ESP32 · CAO 3D</p>
+        </article>
+        <article class="projet" data-t="embarque">
+          <p class="ref">U8</p><h3>Réseau LoRa maillé</h3>
+          <p>Des ESP32 qui se relaient les messages de proche en proche, sans serveur ni LoRaWAN : routage, accusés de réception, terminal Web sur chaque nœud.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/LoRa_Mesh_ESP32" target="_blank" rel="noopener">C++</a></p>
+        </article>
+        <article class="projet" data-t="embarque">
+          <p class="ref">U9 · S7 IoT</p><h3>Du capteur au tableau de bord</h3>
+          <p>Température et humidité remontées en MQTT, HTTP REST puis LoRaWAN via The Things Network jusqu'à Node-RED, avec commande en retour.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/TP_1_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">TP1</a> <a href="https://github.com/Darkzveller/TP_2_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">TP2</a></p>
+        </article>
+        <article class="projet" data-t="embarque logiciel">
+          <p class="ref">U10 · S7 IoT</p><h3>Tracker par écoute Wi-Fi</h3>
+          <p>Estimer une position à partir des réseaux visibles : serveur FastAPI, base SQLite, trajets dessinés sur une carte OpenStreetMap.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/TP_4_IOT_S7_polytech_sorbonne" target="_blank" rel="noopener">Python</a></p>
+        </article>
+        <article class="projet" data-t="embarque">
+          <p class="ref">U11</p><h3>Mise à jour sans fil d'ESP32</h3>
+          <p>Reprogrammer la carte par Wi-Fi et lui parler depuis une console Web, sans brancher de câble USB.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/Code_Esp32_OTA_service_web_communication_biderectionnelle" target="_blank" rel="noopener">C++</a></p>
+        </article>
+        <article class="projet" data-t="embarque">
+          <p class="ref">U12 · S7 MCU</p><h3>STM32 au registre près</h3>
+          <p>Casiers à LED avec testeur de circuits logiques série 4000, puis acquisition d'un accéléromètre ADXL345 jusqu'au PC.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/TP1_MCU" target="_blank" rel="noopener">TP1</a> <a href="https://github.com/Darkzveller/TP2_MCU" target="_blank" rel="noopener">TP2</a></p>
+        </article>
+        <article class="projet" data-t="robot embarque">
+          <p class="ref">U13</p><h3>Gyropode</h3>
+          <p>Un petit robot qui tient debout sur deux roues : centrale inertielle MPU6050, encodeurs et boucle d'asservissement sur ESP32.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/ProgrammeGyropodeV2" target="_blank" rel="noopener">C++</a></p>
+        </article>
+        <article class="projet" data-t="logiciel robot">
+          <p class="ref">U14 · En équipe</p><h3>IA de course sur Assetto Corsa</h3>
+          <p>Apprendre à une IA à trouver la bonne trajectoire : vision de la piste puis apprentissage par renforcement (PPO). Elle boucle des tours d'Imola, encore prudemment.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/IA_projet_Ouarti" target="_blank" rel="noopener">Python</a></p>
+        </article>
+        <article class="projet" data-t="logiciel">
+          <p class="ref">U15 · S6</p><h3>Bot de Labyrinthe en C</h3>
+          <p>Un joueur autonome pour le jeu de plateau : il simule les insertions de tuiles, calcule les cases atteignables et choisit son coup face au serveur.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/Projet_info_S6_jeu_labyrinthe" target="_blank" rel="noopener">C</a></p>
+        </article>
+        <article class="projet" data-t="embarque logiciel">
+          <p class="ref">U16</p><h3>Carte BW16 sous PlatformIO</h3>
+          <p>Ajouter le support d'une carte Wi-Fi Realtek à VS Code : compiler, générer l'image et téléverser comme pour n'importe quelle carte.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/Support_BW16_pour_PlatformIO_-_VS_Code" target="_blank" rel="noopener">Python</a></p>
+        </article>
+        <article class="projet" data-t="logiciel">
+          <p class="ref">U17 · Perso</p><h3>Mes Notes</h3>
+          <p>Les notes du portail de l'école, en plus lisible, en version site et application Android. Projet personnel, non officiel.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/Oasis_by_me" target="_blank" rel="noopener">Voir le dépôt</a></p>
+        </article>
+        <article class="projet" data-t="logiciel">
+          <p class="ref">U18 · Perso</p><h3>Petits outils du quotidien</h3>
+          <p>Gestion de scans et d'impression, transcription de vidéos avec Whisper en local, mise au format A4 de PDF.</p>
+          <p class="lien"><a href="https://github.com/Darkzveller/PrintStudio" target="_blank" rel="noopener">PrintStudio</a> <a href="https://github.com/Darkzveller/Youtube_transcription" target="_blank" rel="noopener">Transcription</a> <a href="https://github.com/Darkzveller/pdf_page_normalizer" target="_blank" rel="noopener">PDF</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="boite">
+      <h2><i>03</i> Dans la boîte à outils</h2>
+      <dl class="outils fiche">
+        <dt>Embarqué</dt><dd>C, C++, STM32, ESP32, FreeRTOS, VHDL / FPGA, CAN, UART, SPI, I²C, PID</dd>
+        <dt>Logiciel &amp; réseau</dt><dd>Python, MQTT, HTTP REST, Node-RED, PlatformIO, Git, Arduino</dd>
+        <dt>Conception</dt><dd>KiCad, LTspice, MATLAB, SolidWorks, AutoCAD Electrical, Keil, STM32CubeIDE</dd>
+        <dt>Atelier</dt><dd>Oscilloscope, analyseur logique, prototypage, CNC, impression 3D</dd>
+        <dt>Langues</dt><dd>Français, anglais B1 (documentation technique)</dd>
+        <dt>À côté</dt><dd>Vélo, webcomics, jeux vidéo, bricolage et bidouillage</dd>
+      </dl>
+    </section>
+
+    <section id="contact">
+      <h2><i>04</i> Me contacter</h2>
+      <p class="chapeau">Un stage, un projet, une question sur un montage ? Écrivez-moi.</p>
+      <p class="actions">
+        <a class="bouton plein" href="https://www.linkedin.com/in/youssef-el-kattoufi-5a04a0282/" target="_blank" rel="noopener">Sur LinkedIn</a>
+        <a class="bouton" href="https://github.com/Darkzveller" target="_blank" rel="noopener">Sur GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>Youssef El Kattoufi · Symboles : <a href="https://github.com/chris-pikul/electronic-symbols" target="_blank" rel="noopener">electronic-symbols</a> (MIT) · Polices IBM Plex et Fraunces (OFL)</footer>
+
+  <script src="fond.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>
