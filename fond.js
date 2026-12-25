@@ -6,7 +6,7 @@
   const bouton = document.getElementById("figer");
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const ENCRE = "#1f4e79", CUIVRE = "#0b6e7f";
+  const ENCRE = "#1f4e79", CUIVRE = "#b4481b";
   const SYMBOLES = [
     "IC-COM-OpAmp", "Source-COM-Battery-Multiple", "Resistor-IEEE-Standard", "Resistor-IEC-Potentiometer",
     "Capacitor-IEC-NonPolarized", "Capacitor-IEC-Polarized", "Inductor-COM-Air", "Diode-COM-LED",
@@ -315,6 +315,23 @@
     }
   }
 
+  /* --- STM32 : boîtier carré à broches sur les quatre côtés --- */
+  function stm32(r) {
+    ctx.scale(r / 60, r / 60);
+    ctx.strokeRect(-40, -40, 80, 80);
+    rond(-30, -30, 4); /* repère de la broche 1 */
+    for (let i = -30; i <= 30; i += 7.5) {
+      trait([i, -40], [i, -50]); trait([i, 40], [i, 50]);
+      trait([-40, i], [-50, i]); trait([40, i], [50, i]);
+    }
+    texte("STM32", 0, 2);
+    texte("F103", 0, 18);
+    /* une broche en sortie fait clignoter une LED */
+    trait([50, 0], [64, 0]);
+    rond(71, 0, 7);
+    if (Math.floor(temps * 2) % 2) { ctx.fillStyle = CUIVRE; disque(71, 0, 5); }
+  }
+
   /* --- gyropode : un pendule inversé qui se rattrape --- */
   function gyropode(r, c) {
     ctx.scale(r / 60, r / 60);
@@ -391,6 +408,7 @@
     inverseur: { r: 62, x: .93, y: .54 },
     esp32: { r: 52, x: .55, y: .55 },
     gyro: { r: 55, x: .9, y: .86 },
+    stm32: { r: 56, x: .2, y: .46 },
     nmos: { r: 42, x: .08, y: .24 },
     pmos: { r: 42, x: .09, y: .68 }
   };
@@ -525,6 +543,7 @@
       else if (c.type === "nand") nand(c.r);
       else if (c.type === "inverseur") inverseur(c.r);
       else if (c.type === "esp32") esp32(c.r);
+      else if (c.type === "stm32") stm32(c.r);
       else if (c.type === "gyro") gyropode(c.r, c);
       else if (c.type === "nmos") transistor(c.r, false);
       else if (c.type === "pmos") transistor(c.r, true);
