@@ -6,7 +6,7 @@
   const bouton = document.getElementById("figer");
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const ENCRE = "#1f4e79", CUIVRE = "#b4481b";
+  const ENCRE = "#1f4e79", CUIVRE = "#0b6e7f";
   const SYMBOLES = [
     "IC-COM-OpAmp", "Source-COM-Battery-Multiple", "Resistor-IEEE-Standard", "Resistor-IEC-Potentiometer",
     "Capacitor-IEC-NonPolarized", "Capacitor-IEC-Polarized", "Inductor-COM-Air", "Diode-COM-LED",

@@ -1,7 +1,7 @@
 /* La partie « À côté » : un petit quelque chose par passion. */
 (() => {
   "use strict";
-  const ENCRE = "#1b242c", BLEU = "#1f4e79", CUIVRE = "#b4481b", FICHE = "#fbf9f3";
+  const ENCRE = "#1b242c", BLEU = "#1f4e79", CUIVRE = "#0b6e7f", FICHE = "#fbf9f3";
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Prépare un canvas et ne l'anime que lorsqu'il est à l'écran. */
@@ -65,7 +65,7 @@
   if (velo) velo.c.addEventListener("click", () => { vitesse = Math.min(11, vitesse + 1.8); velo.relancer(); });
 
   /* --- bricolage : l'alternateur entraîné en moteur --- */
-  const PHASES = [["U", "#b4481b"], ["V", "#1f4e79"], ["W", "#2e7d52"]];
+  const PHASES = [["U", "#0b6e7f"], ["V", "#1f4e79"], ["W", "#8a3b6b"]];
   let marche = false, regime = 0, theta = 0;
 
   const alt = scene("atelier", (g, dt) => {
