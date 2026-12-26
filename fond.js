@@ -141,7 +141,7 @@
 
     ctx.fillText("CD4046", 205, 156);
     ctx.fillText("CD4017", 215, 244);
-    ctx.fillText("filtre RC", 215, 12);
+    ctx.fillText(tr("filtre RC"), 215, 12);
     ctx.fillText("100 Hz", 40, 70);
     ctx.fillText(n * 100 + " Hz", 376, 100);
 
@@ -260,7 +260,7 @@
     const passant = p ? !g : !!g;
     mos(4, 0, p, passant);
     texte(p ? "PMOS" : "NMOS", 0, -38);
-    texte("G=" + g + (passant ? " passant" : " bloqué"), 0, 46);
+    texte("G=" + g + tr(passant ? " passant" : " bloqué"), 0, 46);
   }
 
   /* inverseur : un PMOS au-dessus d'un NMOS */
@@ -275,7 +275,7 @@
     texte("VDD", 14, -66);
     texte("E=" + e, -62, -8);
     texte("S=" + (1 - e), 52, -8);
-    texte("inverseur CMOS", 0, 88);
+    texte(tr("inverseur CMOS"), 0, 88);
   }
 
   /* NAND : deux PMOS en parallèle, deux NMOS en série */
@@ -353,7 +353,7 @@
     for (const y of [-26, -50, -74]) ctx.strokeRect(-24, y - 3, 48, 6);
     ctx.strokeRect(-8, -63, 16, 10);
     ctx.restore();
-    texte("gyropode", 0, 74);
+    texte(tr("gyropode"), 0, 74);
   }
 
   /* --- robot de la Coupe, vu de dessus sur sa table --- */

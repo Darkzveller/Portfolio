@@ -193,3 +193,7 @@ footer { text-align: center; padding: 20px; font: 12px "Plex Mono", monospace; c
 .mission { border-top: 1.5px solid var(--encre); margin-top: 16px; padding-top: 14px; font-size: 15px; }
 .mission p { margin: 0 0 8px; }
 .mission .retour { margin-bottom: 0; }
+.langues { display: flex; }
+.langues button { font: 13px "Plex Mono", monospace; color: var(--encre); background: transparent; border: 1.5px solid var(--encre); padding: 6px 10px; cursor: pointer; }
+.langues button + button { border-left: 0; }
+.langues button[aria-pressed="true"] { background: var(--encre); color: #fff; }

@@ -156,7 +156,7 @@
       g.stroke();
     });
     g.fillStyle = BLEU; g.font = "12px 'Plex Mono', monospace";
-    g.fillText(marche ? "en marche" : "cliquez", 238, 244);
+    g.fillText(tr(marche ? "en marche" : "cliquez"), 238, 244);
   });
   if (alt) alt.c.addEventListener("click", () => {
     marche = !marche;
