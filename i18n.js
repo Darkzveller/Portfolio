@@ -2,6 +2,13 @@
 (() => {
   "use strict";
   const EN = {
+ "Les robots de l'équipe, saisons 2024 et 2025": "The team's robots, 2024 and 2025 seasons",
+ "Robot 2025": "2025 robot",
+ "Robot 2024": "2024 robot",
+ "2024 : illustration": "2024: illustration",
+ "Mon prototype": "My prototype",
+ "Les robots en CAO, mon prototype et la base roulante": "The robots in CAD, my prototype and the drive base",
+ "Robots de la Coupe de France de robotique": "Robots for the French Robotics Cup",
  "Le radar monté : capteur à ultrasons sur son servomoteur, fixé à une carte FPGA DE10-Lite": "The assembled radar: ultrasonic sensor on its servo motor, fixed to a DE10-Lite FPGA board",
  "Montage réel": "Real build",
  "Capteur de face": "Sensor, front",

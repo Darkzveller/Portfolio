@@ -208,3 +208,7 @@ footer { text-align: center; padding: 20px; font: 12px "Plex Mono", monospace; c
 .points { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
 .points i { width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 1.5px solid var(--encre); }
 .points i.actif { background: var(--cuivre); }
+.phare .defile img[src*="coupe-"] { object-fit: contain; }
+#coupe figure { justify-content: flex-start; }
+#coupe figure > img { height: 420px; }
+@media (max-width: 760px) { #coupe figure > img { height: 300px; } }
