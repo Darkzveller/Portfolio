@@ -3,12 +3,14 @@
   "use strict";
   const EN = {
  "Les robots de l'équipe, saisons 2024 et 2025": "The team's robots, 2024 and 2025 seasons",
- "Robot 2025": "2025 robot",
+ "Modèle 3D robot 2025": "3D model, 2025 robot",
  "Robot 2024": "2024 robot",
- "2024 : illustration": "2024: illustration",
+ "Modèle 3D robot 2024": "3D model, 2024 robot",
+ "Robot 2024 sur la table": "2024 robot on the table",
+ "Le local du club": "The club workshop",
  "Nouvelle base roulante": "New drive base",
  "Ancienne base roulante": "Old drive base",
- "Les robots, puis l'ancienne base roulante et la nouvelle": "The robots, then the old drive base and the new one",
+ "Les robots, les deux bases roulantes et le local du club": "The robots, both drive bases and the club workshop",
  "Robots de la Coupe de France de robotique": "Robots for the French Robotics Cup",
  "Le radar monté : capteur à ultrasons sur son servomoteur, fixé à une carte FPGA DE10-Lite": "The assembled radar: ultrasonic sensor on its servo motor, fixed to a DE10-Lite FPGA board",
  "Montage réel": "Real build",

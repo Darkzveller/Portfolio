@@ -212,3 +212,4 @@ footer { text-align: center; padding: 20px; font: 12px "Plex Mono", monospace; c
 #coupe figure { justify-content: flex-start; }
 #coupe figure > img { height: 420px; }
 @media (max-width: 760px) { #coupe figure > img { height: 300px; } }
+.phare .defile img[src$="coupe-2024-table.webp"] { object-fit: cover; object-position: center 60%; }
