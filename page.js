@@ -17,6 +17,33 @@
   });
 })();
 
+/* Projets phares : les photos défilent. Pause au survol, si le fond est figé
+   ou si le visiteur préfère peu d'animations. */
+document.querySelectorAll(".defile").forEach((d, rang) => {
+  const images = d.querySelectorAll("img");
+  const points = document.createElement("span");
+  points.className = "points";
+  points.setAttribute("aria-hidden", "true");
+  images.forEach(() => points.append(document.createElement("i")));
+  d.append(points);
+  let n = 0;
+  const montrer = () => {
+    images.forEach(i => { i.style.transform = "translateX(" + -100 * n + "%)"; });
+    [...points.children].forEach((p, k) => p.classList.toggle("actif", k === n));
+  };
+  montrer();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const tourner = () => {
+    const fige = document.querySelector("#figer")?.getAttribute("aria-pressed") === "true";
+    if (!fige && !document.hidden && !d.closest("a").matches(":hover")) {
+      n = (n + 1) % images.length;
+      montrer();
+    }
+  };
+  /* les trois cartes changent l'une après l'autre */
+  setTimeout(() => setInterval(tourner, 3600), rang * 1200);
+});
+
 /* Galerie : changer de vue. */
 document.querySelectorAll(".galerie").forEach(g => {
   const image = g.querySelector("img");

@@ -200,3 +200,11 @@ footer { text-align: center; padding: 20px; font: 12px "Plex Mono", monospace; c
 #radar figure { justify-content: flex-start; }
 #radar figure > img { height: 420px; }
 @media (max-width: 760px) { #radar figure > img { height: 300px; } }
+/* photos qui défilent dans les projets phares */
+.phare .defile { position: relative; display: flex; overflow: hidden; height: 260px; flex: none; border-bottom: 1.5px solid var(--encre); background: #fff; }
+.phare .defile img { flex: 0 0 100%; min-width: 0; height: 100%; border: 0; object-fit: cover; transition: transform .6s ease; }
+.phare .defile img[src$="radar-1.webp"] { object-fit: contain; }
+.phare .defile img[src*="radar-montage"] { object-position: center 30%; }
+.points { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+.points i { width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 1.5px solid var(--encre); }
+.points i.actif { background: var(--cuivre); }
