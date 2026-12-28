@@ -2,6 +2,16 @@
 (() => {
   "use strict";
   const EN = {
+ "Le radar monté : capteur à ultrasons sur son servomoteur, fixé à une carte FPGA DE10-Lite": "The assembled radar: ultrasonic sensor on its servo motor, fixed to a DE10-Lite FPGA board",
+ "Montage réel": "Real build",
+ "Capteur de face": "Sensor, front",
+ "Autre angle": "Another angle",
+ "Vue arrière": "Back view",
+ "3D : trois quarts avant": "3D: front three-quarter",
+ "3D : trois quarts arrière": "3D: rear three-quarter",
+ "3D : dessus": "3D: top",
+ "3D : profil": "3D: side",
+ "Le radar monté sur la DE10-Lite, et son modèle 3D sous SolidWorks": "The radar mounted on the DE10-Lite, and its 3D model in SolidWorks",
  "Youssef El Kattoufi — électronique & informatique": "Youssef El Kattoufi — electronics & computer engineering",
  "Portfolio de Youssef El Kattoufi, élève-ingénieur en électronique et informatique à Polytech Sorbonne : embarqué, FPGA, robotique, IoT.": "Portfolio of Youssef El Kattoufi, engineering student in electronics and computer science at Polytech Sorbonne: embedded systems, FPGA, robotics, IoT.",
  "Parcours": "Background",
