@@ -71,3 +71,16 @@ if (location.protocol.startsWith("http")) {
     a.replaceWith(cadre);
   }));
 }
+
+// diapos : les flèches font défiler la bande, le compteur suit
+for (const bloc of document.querySelectorAll('.diapos')) {
+  const bande = bloc.querySelector('.bande'), compteur = bloc.querySelector('.commandes span');
+  const total = bande.children.length;
+  const courante = () => Math.round(bande.scrollLeft / bande.clientWidth);
+  bande.addEventListener('scroll', () => { compteur.textContent = `${courante() + 1} / ${total}`; }, { passive: true });
+  for (const b of bloc.querySelectorAll('[data-sens]'))
+    b.addEventListener('click', () => {
+      const n = (courante() + Number(b.dataset.sens) + total) % total;
+      bande.scrollTo({ left: n * bande.clientWidth });
+    });
+}

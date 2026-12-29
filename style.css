@@ -215,3 +215,10 @@ footer { text-align: center; padding: 20px; font: 12px "Plex Mono", monospace; c
 .phare .defile img[src$="coupe-2024-table.webp"] { object-fit: cover; object-position: center 60%; }
 #dcf77 figure { justify-content: flex-start; }
 #dcf77 figure > img { object-fit: contain; }
+.grands .projet .diapos { grid-column: 1 / -1; order: 3; min-width: 0; padding: 20px; border-top: 1.5px solid var(--encre); }
+.diapos h4 { margin: 0 0 .6rem; }
+.diapos .bande { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; }
+.diapos .bande img { flex: 0 0 100%; width: 100%; height: auto; scroll-snap-align: start; }
+.diapos .commandes { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: .6rem; }
+.diapos .commandes button { font: inherit; padding: .2rem .9rem; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .diapos .bande { scroll-behavior: auto; } }
