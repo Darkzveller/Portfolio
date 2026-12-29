@@ -2,6 +2,8 @@
 (() => {
   "use strict";
   const EN = {
+ "Illustration : processeur monocycle 32 bits sur une carte FPGA DE10-Lite": "Illustration: 32-bit single-cycle processor on a DE10-Lite FPGA board",
+ "Illustration : jeu des allumettes entre deux joueurs en pair-à-pair": "Illustration: the matchstick game between two peer-to-peer players",
  "Les robots de l'équipe, saisons 2024 et 2025": "The team's robots, 2024 and 2025 seasons",
  "Modèle 3D robot 2025": "3D model, 2025 robot",
  "Robot 2024": "2024 robot",
